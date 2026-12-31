@@ -1,0 +1,2276 @@
+0:05
+Good afternoon and uh we'll continue this log management part on our Kali
+0:10
+machine. Let me take you on to the default log location on Kali which is
+0:15
+vlog location. I'm going to use cd / log
+0:23
+and um then
+0:27
+I'm going to use ls. So out of everything that we have inside this, we
+0:32
+have gone through boot.log, dpkg.log and wtmp, btmp, UTMP. Right? So let me
+0:40
+now get into Apache 2. All right. So what is this Apache 2? Apache 2 is a web
+0:46
+server. Using web server, we can host the websites. Websites will be hosted on
+0:53
+servers. What a server does server serves the pages. What exactly a server
+1:00
+does in a hotel serves the food right? When it comes to
+1:06
+web server, web server serves web pages to the users which are being hosted on
+1:12
+the server. Right? For example, on Kali machine, we can start any
+1:21
+service using this command sudo service
+1:27
+name start. This will start the service. It can be any service. Say I would like
+1:34
+to start Apache to service. So service Apache to
+1:41
+start. This goes and starts Apach Apache to service on my Kali machine. Right. So
+1:51
+done. Right. I'm done with starting this Apache 2 service or web server service
+1:56
+on my K machine. And by default on this particular Apache server a website is
+2:03
+being hosted a web page is being hosted. If I want to see that website or if I
+2:07
+want to access that website which is being hosted on this particular server
+2:13
+from any machine I can just type this IP address not that IP address. Give me a
+2:19
+second. The IP address is different. Can anyone tell me why I have that IP
+2:24
+address? Why do I have this IP address? Very
+2:30
+good. My network is in NAT. I'm going to change this network and
+2:39
+reconnect. And there we go. You see, we now have the correct IP address. Now, if
+2:44
+I want to access the website that is being hosted on this Apache server, I
+2:49
+can just type this IP address on my browser. How do I do that? I'm going to
+2:54
+get into my browser and I'm going to use 192.168.1
+3:02
+what is the IP 1 dot
+3:07
+you're not not paying attention right 184 it is right
+3:16
+only 84 we mention and you see this is the website that is being hosted on that
+3:22
+Apache server The default page that is being hosted on that particular server
+3:26
+is this one. But in place of this we can host any website that we want. A normal
+3:33
+uh CAD website uh you know some kind of institute website any website. Okay. But
+3:39
+by default it has this particular page. Okay. Now can you also try accessing
+3:44
+this? Attendees offline can access this attendees offline. If you want to access
+3:50
+the website or web page that is being hosted on my web server, just type this
+3:55
+IP address in your browser. Whatever IP address you're able to see,
+4:01
+just type that on your browser. The IP address is 192.168.1.84.
+4:09
+Just type that please. Did you see?
+4:25
+Are you able to see the same site? Very good.
+4:52
+Okay. Right now I want to find out who
+5:00
+accessed my website which is being hosted on my Apache server. that I can
+5:06
+find out by looking into Apache logs which are going to be inside this Apache
+5:12
+2 directory. Apache 2 directory holds the logs that belongs to Apache. That
+5:17
+means if I want to find out who accessed my website, when they accessed my
+5:23
+website, what exactly they did to my website, I can look into Apache logs.
+5:28
+Since all of you accessed my website, I can find out that information inside
+5:33
+this directory. Now let me show you cd Apache 2 ls you see a file named as
+5:41
+access.log log inside this we'll have the access logs belongs to my Apache so
+5:48
+cat access dot log you see we have information
+5:54
+in the form of logs let's start with this users IP address
+6:00
+right whoever accessed my website their IP address and then time and date right
+6:07
+they made a get request they're trying to request The root nothing but
+6:12
+index.html. Then they used HTTP version 1.1 response
+6:17
+code is 200. Then the length and the user agent. User agent means the
+6:23
+application they used to make the request to my website. So they used
+6:28
+Mozilla Firefox. It seems I don't know whose IP is 1.3 but they accessed my
+6:35
+website. Who is 1.3? Is that me by any chance? I accessed it
+6:41
+from my host machine. No. So, let me see whether my host machine's IP is 1.3.
+6:47
+IP config. Yeah, that is me, right? That's my IP address. You see next again
+6:53
+1.3.3. You see 1.1. Who is 1.1?
+7:00
+Who? suppose 1
+7:12
+just type if config on your Kali machine or your host machine from wherever you
+7:18
+accessed on that machine type if config if it is Linux IP config if it is
+7:23
+Windows then you should be able to find out your IP address and confirm whose IP
+7:29
+is this now I see same Mozilla
+7:41
+as browser so who's that whose IP is 1.11
+7:48
+you can just let me know I'm not going to do anything to your mission or IP
+7:53
+address. Okay, fine. Maybe you don't want to
+8:03
+reveal or something like that. Whose IP is 1.157?
+8:09
+You. Very good. 155.
+8:18
+Once twice, thrice deal close. No one want to respond or no one's IP is this?
+8:26
+Okay, fine. 131.31
+8:36
+Whose IP is this? Like how am I getting all these IPs then?
+8:42
+1645 is not even listed.
+8:50
+647 Very good. 35
+8:57
+15 1 156 again 55
+9:05
+right and then we have 31 64 47 right very good in this case
+9:16
+I'm able to see IPS time and date type of request and all
+9:22
+that right how do Do I print only IPS? No.
+9:30
+How do I print only IPS? The first field I would like to print. How do I print
+9:35
+only the first field out of everything that is being shown from access.log.
+9:51
+Look into the notes and let me know how do we print only the first column or the
+9:57
+first field from the output that we're getting.
+10:07
+What dollar is that? What is a tool?
+10:16
+No, we can take advantage of a language
+10:23
+AWK. AWK will help us in printing this first
+10:28
+field. Can you please help me with the command
+10:32
+uh pipe AWK braces print dollar one to get the first
+10:43
+field. You see now only IPS are being listed. Say my admin asked to find out
+10:50
+only the IPs of the people who accessed my site. This is how I can print only
+10:56
+IPs. But there is a problem. What is that?
+11:00
+I have duplicate IPs. How do I remove these duplicate IPS?
+11:07
+How do I remove the duplicate IPs? Very good. First we have to sort the
+11:19
+content. Then we have to use unique to see the unique content. Have you seen
+11:25
+that in the past? Yes, we did. So I'm going to use sort first. Sort then
+11:33
+unique. You see now it's sorted and giving us only unique IPS. Now I want to
+11:39
+count also how many IPs are there. WC- L right let's see 3 6 9 10 so out of
+11:50
+these 10 uh mine is 1 dot3 I guess and I don't know whose IPs are
+11:58
+few of the IPs they're not responding right but you can see I can easily
+12:02
+figure out who accessed my site for example in this case
+12:08
+I'm only printing the IPs Right along with ips I would like to print
+12:15
+this also for each and every result for each and every log. When I use this
+12:21
+particular command it only prints IPS but along with IPS I would like to print
+12:28
+time and date also. How do we print one and two? Are you sure?
+12:38
+Count the columns. What is the delimiter?
+12:41
+Space is the delimiter. Then what is the ID of this field?
+12:55
+Can you count four SH?
+12:59
+Okay. 1 2 3 4. Okay. Let's see. Let's assume it as four. Okay. How do we
+13:06
+mention four? comma
+13:11
+dollar 4. Let's see. You see that? Is it working? Yes, it is. Now I have the IP
+13:18
+address and also time. Let's say my admin asked bring me the IPS along with
+13:23
+the timestamp. So this is how I can bring. Now how do I save this output
+13:29
+onto a file output redirection and the file? So if
+13:35
+my admin asks something like this, I can't just go copy paste this. Instead,
+13:40
+what I have to do, you put this inside a file and share that file with my
+13:45
+administrator. Then he can understand what happened. Okay, you can see by
+13:50
+looking into this particular file only which is access.log. I'm able to find
+13:54
+out what exactly happened to my website. When someone accessed my website, how
+14:00
+exactly they accessed, what is the request that they have made. Okay, not
+14:04
+only to this particular site, any site that you access will create a log like
+14:10
+this, a log like this or any of the other
+14:16
+logs. For example, if I accessed any site like let's say cbbit.ac.in,
+14:23
+this site is being hosted on Apache server only. You see Apache server just
+14:29
+like how my site is being hosted on Apache server. Here also the site is
+14:34
+being hosted on Apache server. The only difference is my site is being hosted on
+14:42
+my local network, right? But this is being hosted on internet. Now if I
+14:48
+perform some kind of attack on this, what happens?
+14:52
+My IP address will be logged in there Apache logs. And when they do
+14:57
+investigation, the first thing that they would look
+15:00
+into is logs. And what IP address they'll get is they'll get my public IP
+15:05
+address. Right? Once they get my public IP address, they file a complaint on my
+15:10
+public IP address and boom, I get holidays. That is the reason why you're
+15:16
+not supposed to touch public sites. If you touch public sites, boom, you all
+15:21
+know what happens because every site maintains
+15:25
+logs. You might come up with a question like
+15:29
+then how attackers hack the websites. They use anonymity concepts like proxy,
+15:35
+VPN, to even you can also use anonymity concepts like proxy uh VPN to hide your
+15:43
+IP address. But that doesn't mean you have to perform the attacks. Yes or no?
+15:48
+Still that is illegal only right? Think of it like this.
+15:53
+You robbing the bank without mask is it legal or illegal?
+15:58
+Illegal. You robbing the bank with mask? Illegal only. Right. Same you hacking
+16:05
+someone's site with VPN without VPN. Illegal only. Right? So connecting to
+16:11
+VPN only hides your IP address. But that doesn't mean you have to go and hack
+16:16
+someone's site without their permission. This is ethical hacking. We are ethical
+16:22
+hackers. Knowingly or unknowingly, if you do
+16:25
+something on your own, you're on your own, right? Me digit or
+16:32
+hacker school is not going to help you. If you uh get caught in any of those
+16:38
+activities and I'm not responsible also. I know that you're not going to do such
+16:42
+things. I'll share some case studies in the future. Okay? You'll get to know
+16:47
+what exactly happens when you perform that kind of activities. Okay? And one
+16:52
+more thing is don't blindly get into an assumption or conclusion saying
+16:59
+connecting to VPN is going to hide us. That is not at all true. Let me tell you
+17:04
+how. every uh there is a new VPN rule that is
+17:10
+introduced uh by government of India saying every VPN provider who is based
+17:17
+in India should maintain the user logs for 5
+17:21
+years. Imagine you using a VPN which is maintaining the logs.
+17:27
+Okay? Even if you use VPN, you'll get caught.
+17:31
+You get it? Think of it like this. you used ABCVPN and hacked this particular
+17:36
+site cb.ac.in. They'll get VPN IP in their logs.
+17:41
+They'll file a complaint on VPN IP. Investigation officer is going to
+17:46
+contact VPN. VPN is going to give your IP address. Boom. Back to same old
+17:53
+story, right? So, always use a VPN that is not maintaining logs,
+17:59
+right? So, anyways, we'll come back to that later. We start somewhere and we go
+18:05
+somewhere, right? Anyways, that's what usually happens. Anyways, that's about
+18:10
+Apache logs, right? We'll spend a lot of time on this Apache logs again in the
+18:17
+website building process. I'm going to show you how to build your own website
+18:21
+and host it on this very same Kali machine. One of our friends says, "Your
+18:25
+Apache website can be accessed on LAN only." Yes, the website is currently
+18:31
+being hosted on my local machine in the local network, but we'll also see how to
+18:37
+make it public in the upcoming sessions. Okay,
+18:42
+moving on and going back to vlog location. If I use ls,
+18:48
+so let's see whether we have any other log files.
+18:56
+There used to be a log file called O.log
+19:03
+which is responsible for show for storing authentication logs. For
+19:08
+example, in the last session we have talked about authentication logs which
+19:12
+will be stored inside WTMP uh UTMP and also btmp. Right? If we
+19:19
+combine all these three files together then that would be o.log o.log log will
+19:26
+hold all authentication logs like user being able to log in, user not being
+19:32
+able to log in, user not able to uh you know provide the correct password,
+19:38
+right? User logging out all those logs that belongs to authentication can be
+19:43
+found inside this particular o.log file only, right? But the problem is they
+19:50
+removed it in the latest version. Right? But we can get it. We can install
+19:56
+something called RSIS log. apt install RSIS log.
+20:02
+If I install it, it should get us that all.log. Let's wait.
+20:14
+Done. I'm under vlog location. LS. You see this? O.log log is now here.
+20:23
+It not only stores information about user log in and log outs. Let's say you
+20:29
+used sudosu even that'll be saved, right? Let's say you started some kind
+20:34
+of service that'll be saved, right? Let me show you.
+20:38
+I'm going to add the contents of this o.log. There is only
+20:45
+one log inside this and that log is for me using
+20:51
+uh sudoso I guess you see as kali I used sudo and that gave us root privileges
+20:59
+and later on I I lost the root privileges at that time it it created a
+21:05
+log saying session closed for user root. I think while installing this particular
+21:11
+application I used pseudo right maybe that's when it recorded or some some
+21:15
+other time it recorded but we have a log let's create some kind of logs
+21:22
+uh what are the user accounts that we have on this machine
+21:26
+do we have chini chini is not there John Peter so John
+21:36
+exit so Peter Exit cat o.log. You see now
+21:47
+you see it says session opened for user John. Session
+21:56
+closed for user John. Using what command I switch to John's account?
+22:02
+Sue. Right. Again you can see time and date also.
+22:07
+And then I see a log which says session opened for user
+22:15
+Peter. Session closed for user Peter. Right? So when I used sue command to
+22:21
+switch between the user accounts all these logs got generated.
+22:27
+Right? Not only this. So Peter, I'll intentionally provide
+22:36
+some kind of incorrect password like that. You see authentication
+22:42
+failure. Now if I look into that o.log, you see what we have. It says
+22:49
+password check failed for user Peter. Authentication failure failed. Sue for
+22:56
+what account? Peter like this all kind of authentication logs can be found
+23:02
+inside this o.log. If you want to detect some kind of password cracking attacks
+23:08
+like brute force attack or dictionary based attack you can look into this
+23:13
+particular file which is o.log because o.log will have information about all
+23:19
+the authentication logs. either you look into the files that we've discussed in
+23:23
+the last session or else you look into this kind of files. Okay.
+23:29
+So yeah, so these are few log files that I wanted to discuss under Linux. Again
+23:35
+we'll explore few more log files under the ids and IPS section and also under
+23:42
+the sock section of this particular course but for now that's about Linux
+23:46
+logs and we also have Windows logs but as this module is named as Linux
+23:53
+administration we're concentrating on Linux logs for sure when time comes
+23:58
+we'll be moving on to Windows logs also. So where do we find Windows logs? I
+24:04
+mentioned something yesterday. Event viewer. Event viewer is an
+24:09
+application where we can find windows logs. Right? Up until this part, do we
+24:14
+have any questions? Any doubts? If it is clear, see in the chat is
+24:21
+confirmation, please. Very good.
+24:37
+So I'm going to add the same in the nodes the log files two log files one is
+24:42
+access.log and other one is u all.log
+26:36
+Look into the notes please and explore these two log files.
+26:42
+Install RCS log. I'm giving you the command.
+27:21
+We give you 5 minutes of time to explore those two log files. One is access.log,
+27:26
+other one is o.log. I've even mentioned how you can get logs onto access.log. So
+27:32
+please explore and once done please confirm in the chat.
+32:27
+Is it done? Did you explore? Did you explore the log files or you
+32:33
+want me to wait? Please confirm. Based on the responses, I'll decide what to
+32:38
+do. All right, hope it is done. Let's move
+33:23
+on. Let's talk about disk management. So far
+33:31
+we have talked about log management. Right? So let's understand this disk
+33:36
+management. Disk management is very very small
+33:40
+concept. Of course we never use that. But to understand how much space you
+33:44
+have on your machine and how much RAM you have on your machine, we are going
+33:49
+to talk about few utilities under disk management. Okay.
+33:57
+First utility that we are going to discuss is free. Free is a disk
+34:03
+management utility which will let you know how much free memory you have on
+34:08
+your machine like how much RAM is there on the machine how much is used how much
+34:13
+is free that you can find out using this free okay it just shows how much free
+34:19
+memory is there not the storage I'm talking about the memory nothing but RAM
+34:23
+in this case so I'm going to use pre but it shows the information in a format
+34:30
+that we can't understand right so if I want to see the information in human
+34:34
+readable and human understandable format I can use free iPhone H
+34:40
+this now shows the total RAM that is there on the machine it is 3.8GB
+34:46
+uh out of 3.8GB 1.1 is used and 1.1 sorry 1.8 8 is free
+34:55
+and we have a few more details like shared buffer and so on. What plays
+34:59
+important role here is these three things. How much total RAM, how much is
+35:04
+used and how much is free. Okay, like that using this particular utility
+35:10
+called free. You can find out information about the RAM. Let's say
+35:15
+your machine is frequently getting freezed. You want to understand how much
+35:20
+RAM is being consumed by the machine. how much is free then you can take
+35:24
+advantage of this utility. It is that simple right? Or else you can also take
+35:29
+advantage of tools like htop which will show you the same thing above.
+35:36
+You see uh out of 3.82GB seems like this much is being used. You
+35:43
+see that you can easily figure out the information here. Or else you can take
+35:47
+advantage of tools like this. either that or this.
+35:53
+Right? Now, now that we have seen the memory information,
+36:00
+say I want to find out disk information. I mean I want to find out what are the
+36:06
+file systems there on my machine. How much storage is assigned to those file
+36:11
+systems and how much is left. So in that case I can take advantage of
+36:17
+a tool called DF. If you don't know what something is, what exactly you do? Let's
+36:23
+say I don't know what DF is. What do we do?
+36:27
+Now we first understand what is that? What is
+36:31
+DF? What is it? It reports file system space usage.
+36:38
+Right? It is a tool using which we can find out file system space usage. Right.
+36:45
+So, DF you see it now shows different file systems that we have in the machine
+36:53
+like udev, tmpfs, dev, sda1, tmpfs,
+36:59
+none, wise, tmpfs, none, tmpfs and so on. Now again it is not giving us the
+37:06
+information in human readable or understandable format. So what do we do?
+37:14
+We use iPhone H. You see now it gives the file systems and the output in the
+37:22
+human readable understandable format. Out of all the file systems listed, this
+37:27
+is the main file system that is being used by Kali machine. Right? So look at
+37:32
+this. My Kali machine has 79 GB of storage or disk space. Out of that how
+37:39
+much is used? 31 and 45 is uh available and 41% of the storage is used it seems
+37:49
+and the file system is here this dev sda1 is nothing but the forward slash
+37:56
+right what about you how much free space how much is used
+38:02
+tell me just this one use percentage Okay.
+38:19
+24% is use. Okay.
+38:49
+Yeah, this. All right.
+39:11
+And in this case, it gives information about bunch of file systems. Right. Out
+39:16
+of all these file systems, let's say I would like to uh give information or get
+39:21
+information only about this SDA1. What I can do?
+39:27
+How do I get information only about this SDA1?
+39:32
+I can directly use pipe prep sda1. This gives information like this.
+39:39
+Or else I can exclude I can exclude everything that has this tmpfs.
+39:46
+Right? For example to exclude it is - x exclude tmp fs. It excluded everything
+39:55
+that is there with this tmp fs. But still
+40:00
+we have this that we wanted. Along with that we have this also right? Maybe we
+40:06
+were not able to exclude this because I specifically mentioned this TMP FS.
+40:12
+Okay. You also have none that got excluded. None is mentioned twice but
+40:16
+still that got excluded but this is not excluded. Right? So that is how we can
+40:24
+take advantage of this DF. Very very similar to this
+40:31
+DF. We have something called DU. This DF gives information based on the
+40:40
+complete file system. Whereas DU will give us information based on the
+40:46
+folders. how much space is being consumed by a specific directory or
+40:51
+folder that I can find out using du right let me show you
+40:59
+if I use du you see it gives a lot of details
+41:07
+a lot of files it listed seems like all these are there in the
+41:15
+current location itself Again if I use du-enh
+41:21
+you see my current location which is nothing but dot is consuming 541 MB of
+41:28
+storage. What is my current location? Home Kali. Home Kali is consuming 51 uh
+41:35
+sorry 541 MB of data it seems. And you can see everything.
+41:43
+It it listed everything one by one. Whatever is consuming that
+41:48
+much storage in my current location, it listed that.
+41:58
+Not only this, you can perform this on some other location also. For example, I
+42:04
+want to see storage information that belongs to ATC. I can use du-het.
+42:11
+You see 16 MB is consumed by this /c according to this
+42:19
+particular DU. And inside this ETC whatever is consuming 16 MB all that is
+42:25
+listed you see a lot of files are there but it is bit surprising
+42:30
+uh the output size as 16 MB. You see a lot of files are there.
+42:42
+Yes, by default this DU will give you the storage storage information for the
+42:47
+current location. When I used DU, it was sto it was showing us the current uh
+42:54
+storage information. I mean current location storage
+42:59
+information but it was not not showing that information human readable or human
+43:03
+understandable format. So I used H and then I used this one du uh -/c
+43:10
+to see the same storage information for a location or a directory called /c
+43:18
+and you can see right so yeah not only this
+43:25
+the next version of this du is ncdu it's not installed I'm going to install
+43:36
+very very similar to DU but it is kind of uh next version or the latest version
+43:42
+for that DU. So if I say ncdu even it does the same job you see
+43:52
+it shows us the information like the total disk space for the home care
+43:56
+location right and whatever is consuming that much in the home location it is
+44:00
+listing that how many items according to this NCDU
+44:07
+7,997 items are there in my home location I'm
+44:11
+going to quit I can see the same information for some
+44:15
+other location like etc also you see it is consuming 15.2 into MB. I think
+44:24
+earlier we got somewhere around 16 or something like that. Maybe the
+44:28
+calculation that this tool and the other tool is doing is slightly different. So
+44:33
+that's why we got different values here. But still it has 3,332
+44:39
+items. You can see all those items. Okay, simple. Let me put all these here
+44:47
+and explain. We have talked about free. Then we have
+44:55
+talked about DF
+45:05
+and then DU.
+45:12
+Then ncdu.
+45:22
+This will give you information about how much RAM you have on your machine, how
+45:28
+much is used, how much is in total, how much is free. This will give you
+45:33
+information about the storage file system wise. It will list. This will
+45:38
+give you information about the storage storage usage.
+45:42
+based on folder wise or directory wise. It all
+45:47
+starts with current location. If you run duh h in a location like home kully, it
+45:53
+shows how much home is consuming, how much storage it is consuming, right? But
+45:58
+you can also see the storage consumption of some other location using duh h and
+46:03
+the location. If you want to see the next version of this then that is NCDU
+46:09
+where you don't need to use iPhone H. It lists the details in interactive mode.
+46:16
+Okay, let me put all these in the notes.
+46:51
+try them. I'll give you 5 minutes if you did not try. But if you tried, if you
+46:55
+have any questions, let me know. I think most of you tried along with me because
+47:00
+these are very uh small utilities. using which you can understand what is what?
+47:20
+Should we install NCDU? Yes, you have to.
+47:23
+And I have dropped the command in the notes for the same sir.
+52:24
+All right. Is it done?
+53:01
+Okay. Right. Moving on to the services now.
+53:08
+Right. Let's talk about different services
+53:12
+on Linux machine. There can be uh any number of services that we can start and
+53:20
+there are a lot of services that runs by default also out of all those services
+53:26
+we'll talk about few services like SSH. SSH stands for secure shell. It's a
+53:37
+protocol sometimes referred to as a service which runs on a port which is
+53:46
+22. Using SSH we can connect to a remote machine in a secure way. And when we
+53:55
+take advantage of SSH to connect to a remote machine it gives us shell access
+54:01
+from remote machine. Think of it like this.
+54:08
+If Dshit wants to connect to attendees online devices, how exactly he's
+54:15
+connecting? He's connecting using
+54:19
+any desk application, right? Any gives graphical access. But say Dshut decided
+54:28
+to connect to the machines of attendees online through shell access. In that
+54:34
+case, he can take advantage of this SSH, right? For example,
+54:43
+let me show you what I'm talking about. A very simple service but very
+54:48
+interesting one. So, this is my machine. Okay, I'm
+54:56
+administrator and um you know what this is?
+55:05
+That's a building. Okay. And we have ground floor
+55:11
+and this is first floor.
+55:18
+Uh nice building offenses.
+55:25
+Thank you. And in the first floor there is a server.
+55:33
+Okay, on the server SSH service is running. It runs on port 22.
+55:41
+See, devices will use port numbers for different services.
+55:47
+Just like how we use door numbers or flat numbers, devices use port numbers
+55:53
+when they're trying to talk with each other, right? So each and every service
+55:59
+comes with a default port number. SSH comes with a port number called 22.
+56:04
+Right? Now if admin wants to do some kind of change on this particular system
+56:12
+or server that is there in the first floor of this building. There are two
+56:17
+different ways. What are those two different ways?
+56:20
+admin himself can go here and do the setting or change. Or else if admin is
+56:28
+having this machine's username and password or SSH username and password,
+56:33
+SSH username and password is nothing but mission username and password only. So
+56:39
+if admin has the username and password of this machine, admin can connect to
+56:45
+this particular machine through SSH. when he connects to this particular
+56:50
+machine through SSH, admin will get shell access from this machine to his
+56:56
+machine and then admin can run the commands on this particular machine as
+57:02
+if he's sitting in front of this particular machine.
+57:06
+So basically SSH is letting this particular admin connect to a remote
+57:11
+machine in a secure way so that he can do anything and everything on this
+57:16
+particular machine as if he's sitting in front of this particular machine.
+57:23
+Okay. So that's a simplest example or simple example that we have for this
+57:29
+SSH. Again
+57:32
+can think of it like this. SSH basically lets you connect from your local machine
+57:39
+to remote machine. What is this local machine and remote machine? Any machine
+57:44
+that you're currently using is local machine. Any machine that is
+57:49
+not this machine is remote machine. For example, for me your machine is remote
+57:56
+machine. For you my machine is remote machine. You get it? So basically using
+58:00
+SSH from a local machine we connect to the remote machine and run commands on
+58:05
+the remote machine. Not only SSH most of the services like you you you take RDP
+58:11
+or VNC that we're going to discuss or any also does the same thing. It will
+58:17
+let you connect from local machine to a remote machine
+58:22
+no matter where they are. Okay. Now let me explain the concept of IP address and
+58:29
+port number. I think I mentioned this point in the previous sessions.
+58:34
+Devices which are in the network will get something called IP. Using IP
+58:40
+addresses only devices talk with each other. Just like how we use contact
+58:45
+numbers to send messages or receive SMS uh messages or to make calls and receive
+58:51
+calls. devices will use IP addresses to talk with each other to send and
+58:58
+receive information, right? And just like IP address, they also use
+59:06
+port numbers. How exactly they use these port numbers? Simple.
+59:13
+Think of it like this. A bit lengthy one but this will clear
+59:20
+out the complete concept.
+59:35
+There are two apartments basically those are apartments. Okay.
+59:41
+And these are flat numbers. Okay.
+59:52
+Meanwhile, think of apartment names. One name I got. The other name you have
+1:00:01
+to find out. Let's name this apartment as
+1:00:11
+HS apartments and let's name this as Ki apartments you know the side building
+1:00:21
+side building is named as Ki apartments only
+1:00:26
+okay in HS apartments uh inside this 101 there is a person named as
+1:00:35
+uh okay we'll go with Chini and inside this
+1:00:39
+Kitty apartments in in in this you know 102 we have um someone named as
+1:00:47
+okay Digshed okay now let's say Chini would like to
+1:00:55
+send a letter to Digshit okay so think of this as
+1:01:00
+letter So inside letter will have some kind of
+1:01:05
+uh matter or some kind of content or the message that Chini wants to send to
+1:01:10
+digshit. So then what we'll have we'll have
+1:01:17
+from address to address. Okay. So under from address
+1:01:24
+we'll have name name is Chini and we'll have 101 and the
+1:01:33
+apartment name. What is the apartment name? HS apartments.
+1:01:40
+Okay Digshit
+1:01:47
+102 and KI apartments. Okay, once these
+1:01:52
+details are added, Chini is going to drop this in post office. Postman is
+1:01:59
+going to hand over this to the watchman who's at KI apartments. How watchman is
+1:02:06
+going to give this to Digshit? Exactly based on the flat number without flat
+1:02:12
+number can watchman who is at KI apartments give this to right person?
+1:02:18
+No, he'll not be able to do that because maybe there is a diction inside 104,
+1:02:24
+103, 102, 101, who knows? You see along with the apartment name, flat number
+1:02:31
+also plays very very important role. You get it? Now let's say Dshett is trying
+1:02:38
+to uh give a response to Chini. In that case from address will be
+1:02:47
+from address will be Dshit 102 Ki apartments to address will be Chini 101
+1:02:55
+HS apartments. Once those details are added Dshit is going to hand over that
+1:02:59
+to the post office. Post office is going to hand over that that to postman and
+1:03:05
+then postman is going to give that to the watchman who's at HS apartments. And
+1:03:09
+the watchman here looks into the flat number and person name and gives to
+1:03:15
+chini. Okay. Just like how apartment name and flat number plays very very
+1:03:21
+important role when it comes to devices both IP address and also MAC address
+1:03:27
+plays very very important role. Okay. Let's say
+1:03:33
+we have a device here and a device here. This device will have a lot of services
+1:03:40
+you know uh a service running on 22 21 let's say 25
+1:03:49
+this device's IP address is 32
+1:03:59
+66 this device is trying to send a packet onto this particular device okay
+1:04:06
+packet is nothing but a piece of data. Okay? Anything that you send from one
+1:04:11
+device to another device will be sent in the form of data packets only. For
+1:04:16
+example, I'm sending an image from my machine to my friend's machine. This
+1:04:20
+image will be divided into data packets on my side first and these packets will
+1:04:25
+be sent to my friend's machine. On my friend's machine, these packets will be
+1:04:29
+rearranged to put this image. You get it? So now let's say this machine is
+1:04:35
+trying to send a packet to the other machine. In this packet there will be a
+1:04:40
+lot of details right out of all those things four things play very very
+1:04:45
+important role source IP
+1:04:51
+source port destination IP
+1:04:57
+destination port and this is where we'll have the data of course which is also
+1:05:01
+known as payload source IP will be this machine's IP it's like from address
+1:05:07
+let's say this machine is using a port like you know 1313 as port and this
+1:05:12
+machine would like to send this packet on to this machine's port 22. So
+1:05:17
+destination IP will be this like to address destination port
+1:05:23
+will be 22 and then this packet will be given to the device.
+1:05:30
+Imagine that destination port is not given right. This machine will receive
+1:05:35
+the packet but it'll be in a confused state
+1:05:39
+on what on on whom
+1:05:43
+on or on to which service it should hand over this particular packet. Since
+1:05:49
+destination port is mentioned as 22. The moment it receives the packet what it
+1:05:54
+does? It is going to forward that to 22. The right service right application. Say
+1:06:00
+22 is trying to give response to this machine. In that case, what happens?
+1:06:05
+Source IP will be this one. Source port will be this one. Destination I will be
+1:06:13
+this. Destination port will be 1313. You get it? So just like how we use uh
+1:06:21
+apartment names and also flat numbers here, devices will use IP addresses and
+1:06:26
+port numbers. We'll make it even more clear when the concept of TCP and UDP
+1:06:32
+comes in. But hope you're able to understand what this
+1:06:37
+uh what do we call IP address and port numbers exactly do right now. Let's go
+1:06:44
+and take advantage of this particular SSH in a practical way. Before I talk
+1:06:50
+about this in a practical way, one of our friends says SSH access works only
+1:06:56
+in LAN or one uh okay VAN also. It works in both LAN and VAN. It works in local
+1:07:02
+network and also in the wide area network. Nothing but internet.
+1:07:09
+Okay. Right now by taking advantage of SSH,
+1:07:19
+you know what I want to do? I would like to connect to my Kali machine from this
+1:07:24
+host machine. My host machine is Windows 11. From this host machine, I
+1:07:30
+would like to connect to my Kali machine that two through SSH. To achieve that,
+1:07:35
+there are some conditions. Let me talk about those conditions.
+1:07:43
+Condition number one, both client and server should be able to
+1:07:50
+talk with each other. Client means the one which is trying to connect. Server
+1:07:56
+means the one which has SS service running. In this case, client is my
+1:08:03
+Windows. server is my kali where the service is going to be running. Okay. So
+1:08:09
+condition number one is client and server
+1:08:16
+should be able to talk with
+1:08:22
+each other. What is the meaning of that? What what exactly the meaning of this?
+1:08:26
+Client and server should be able to talk with each other.
+1:08:32
+When we send a packet on to server from client, we should get response. When
+1:08:37
+server run when server sends a packet onto this client, it should get response
+1:08:42
+right that is the meaning of both the devices being able to talk with each
+1:08:46
+other. Yes, ping. If we are able to ping right from both the devices without any
+1:08:53
+difficulties, that is what called as they being able to talk with each other.
+1:08:58
+Okay. Next client
+1:09:07
+should have credentials of the server nothing but
+1:09:19
+username and password the machine's username and password will work for sh
+1:09:22
+here I mentioned as ssh credentials of the server nothing but the server's
+1:09:28
+username and password right along with that credentials we
+1:09:33
+also need to have the IP address and the IP address
+1:09:42
+right third condition server should have
+1:09:58
+asset service running. Fourth condition is
+1:10:04
+client needs or let's say have such client software
+1:10:13
+installed. Right? So these are four conditions that
+1:10:19
+will let us connect from client to server through SSH.
+1:10:25
+Right? And one of our friends says internet should be working. Yeah.
+1:10:30
+Right. Yes. There should be a connectivity then we'll be able to
+1:10:35
+achieve this. And that's what this first point says when they'll be able to talk
+1:10:40
+with each other when they're part of same network right
+1:10:47
+when they're connected. So basically that is internet.
+1:10:50
+Okay. Anyways, the four conditions we are going to check now. So, let's see.
+1:10:58
+So, this is my client just for the record.
+1:11:03
+And my server is here.
+1:11:08
+Let me see the IP address of my server. It is 1
+1:11:13
+84. So what I'm going to do is I'm going to check the first condition which is
+1:11:19
+whether they can talk with each other or not. From this Windows I'm going to ping
+1:11:23
+that machine. ping 192
+1:11:28
+168.1 80 4. You're being active.
+1:11:37
+You see I have sent four packets. Don't do this along with
+1:11:41
+me please. and I received four packets. What is the meaning of this? Both the
+1:11:48
+devices are able to talk with each other. Very good. Next client should
+1:11:54
+have SSH credentials and IP of server. Right. So, do we have the Kali's
+1:12:01
+username and password? What is the username? Kali. What is the
+1:12:07
+password? Kali. And do we have the IP address of Kali? Yes, we do. What is the
+1:12:12
+IP address? 1 84. Very good. Superb. Now, what is
+1:12:20
+the third condition? Server should have SSH service running.
+1:12:27
+Let me see. I'll go on to this Kali machine and I'm going to check the
+1:12:32
+service. To start the service, we used service.
+1:12:38
+Service name start. Yes or no? To see the status of the service.
+1:12:45
+It is service. Service name status.
+1:12:51
+To restart the service restart
+1:12:58
+to stop the service. You already guessed it.
+1:13:02
+Stop. In this case, I would like to see the
+1:13:06
+status of the service. What is the service name
+1:13:12
+s is it running?
+1:13:23
+Inactive dead. How do we start the service?
+1:13:28
+sudo service ssh is start
+1:13:34
+and now if I look into the status you see it is active running. This is
+1:13:43
+one way to check whether the service is running or not. Right?
+1:13:49
+Other way is we can take advantage of something
+1:13:53
+called netstat. Netstat is a tool or utility using which we can see network
+1:13:58
+statistics. We can find out information about the services running on my machine
+1:14:03
+or the ports listening on my machine. I'm going to use netstat tul which gives
+1:14:09
+information about the services listening. Right? My machine has two
+1:14:13
+services one on port 22 one on port 80. on 80. HTTP service or Apache 2 service
+1:14:21
+that we started is listening because by default Apache or HTTP runs on port 80
+1:14:27
+and the SSH that we started just now is listening on port 22. I mean running on
+1:14:32
+port 22. Right? You see listening. Very good. Now the third condition is
+1:14:39
+also met. What is the final condition?
+1:14:44
+client should have uh such client software installed. Right? The client
+1:14:50
+which is this should have such client software installed. Think of it like
+1:14:56
+this. If you want to open a video, you need a client software and that client
+1:15:02
+software is video player like VLC or or something else, right? Same if you want
+1:15:07
+to connect to a server through SSH from a client device client should have such
+1:15:12
+client software called SSH to check whether it is there or not I'm going to
+1:15:18
+simply type SSH and let's see what it says you see it gives some kind of help
+1:15:23
+page so I'm going to use SSH
+1:15:30
+right now this SSH is going to let us connect
+1:15:35
+to the server, right? Because all four
+1:15:40
+conditions are met. One of our friends says, "Can we ping
+1:15:46
+from server to client with client's IP?" Yeah, we can. I only checked from client
+1:15:54
+to server, but that confirmed two things at once. Yes or no? I have sent a packet
+1:15:59
+and I received a packet. What is the meaning of that? They're able to talk
+1:16:03
+with each other. Right. That is the reason why I did not initiate the
+1:16:07
+conversation from both the sides. Okay.
+1:16:24
+If you want we can check from both sides but I only checked from uh one side.
+1:16:28
+Okay. Now since all the four conditions are met to connect from the client to
+1:16:32
+the server the command is this SSH username of the server at the rate IP
+1:16:41
+address. If there is a domain name we can go with domain name. If we have IP
+1:16:45
+address we can go with the IP address. In our case the command is going to be
+1:16:50
+sh kelly at the rate
+1:16:54
+192.168.1.8. 84. I'm going to copy this
+1:17:01
+and drop that here. Okay. Is it not copied? Fine.
+1:17:09
+Kelly at the rate 1.84. There we go. It says, "Are you sure you
+1:17:16
+want to continue connecting?" Yes. What is the password? It is asking for
+1:17:21
+password. Kelly kelly s password. And boom. We now
+1:17:26
+have access to Khal's shell. What did I tell you? When we connect from one
+1:17:31
+device to another device through SSH, we get shell access. Now I have shell
+1:17:37
+access of Kali machine. I can do anything and everything on my Kali
+1:17:41
+machine as if I'm sitting in front of my Kali machine. For example, who am I?
+1:17:48
+Where am I? LS I can become root something like that.
+1:17:56
+Okay, yesterday I have uh mentioned something. You remember one of the
+1:18:00
+student connected to my machine and restarted. This is how we connected. He
+1:18:04
+connected, became root and then executed, reboot,
+1:18:10
+boom, gone. This is not a good thing. If you do
+1:18:14
+something like this, this will be like you know,
+1:18:21
+right? So, which is not a good habit. So I lost the connection and you see the
+1:18:26
+machine is getting restarted. You see and this is the exact thing that
+1:18:30
+the student did on that day. Anyways, uh what does that mean? You mean
+1:18:39
+I I I don't know how to put that. Uh okay. Yeah, fine. Whatever it is. So
+1:18:47
+now what I want to do is I want you to start this particular service on your
+1:18:53
+side. Attendees offline can anyone start your um asset service please start asset
+1:19:01
+service on your side I'll connect to your machine. Okay, just to show you
+1:19:06
+this, show this to our friends online. Please connect I mean sorry please start
+1:19:12
+s service on your Kali machine by using this command attendees offline
+1:19:20
+and then I'll take your IPs so I can connect to your Kali machine from my
+1:19:23
+host machine. Okay.
+1:19:44
+Started. Okay. Now, can I get anyone's IP address, please?
+1:19:53
+1 330 username is Kali only 1
+1:20:02
+30 I'm going to connect to our friend's machine who's in the same network
+1:20:08
+and I am connected to his machine now let's see what exactly he's practicing
+1:20:12
+okay I see no files on home location why
+1:20:17
+you're not practicing anything desktop top.
+1:20:23
+No files on desktop also. Can we get into downloads without your
+1:20:28
+permission sir? Uh we will see that history will only show us the commands
+1:20:34
+right. Downloads also uh not having anything.
+1:20:43
+Uh what okay what is this? Why do you have
+1:20:48
+Okay. Can I become root? Okay. You only ran DU using root
+1:21:03
+account. So you're practicing using some other machine. What is it?
+1:21:11
+Okay. No. No. Why are you not having commands for the practicals that we have
+1:21:15
+seen so far? You are doing on another system. What is
+1:21:20
+it? Oh, okay. Okay. Fine, fine, fine.
+1:21:29
+We'll exit out of this. Can I get anyone's IP again, please?
+1:21:36
+136. I'll take I'll take access. Why to delete?
+1:21:44
+Uh, under home location of our friend, we have two files. Hacker school.t txt
+1:21:49
+student.txt txt. What exactly this is there? Okay. What this is having?
+1:21:58
+Yeah. Yeah. Yeah. Chron job I guess desktop has nothing.
+1:22:08
+Laws is also not having anything. Why did you delete uh the files that we
+1:22:14
+have shared? Where is a tar file practice.zip Zip
+1:22:20
+practice tar I guess. Okay, fine.
+1:22:40
+Okay, I'll connect to one last machine here. What's your IP address? You're
+1:22:45
+saying IP address? 90. Okay.
+1:22:52
+No. Is is it having the service running? Set service. You have to start on Khal
+1:22:58
+machine. Did you run this? Did you run this command sir?
+1:23:03
+Yes. Is your IP 1
+1:23:09
+90 only? Is it Kalia's username? Uh actually I can only connect to the
+1:23:15
+attendees. uh offline systems. Okay. I can't connect connect to the systems
+1:23:20
+that we have online because they're in the different network.
+1:23:34
+I'm waiting for your IP address. Is it 1.90? Are you sure?
+1:23:39
+Ah, okay. Now I'm going to connect. It's not working.
+1:23:46
+Okay. He shinu.xt has can I look into that sir?
+1:23:54
+Okay. I I that is the reason why I asked
+1:24:01
+first. It's okay. And there is a file named as
+1:24:08
+images.jpeg. JPEG I can't open that I can't I can't open that right no worries
+1:24:18
+again the same thing is there in downloads location also see we can't
+1:24:23
+open the images or any graphical based applications from SSH because this is
+1:24:29
+shell access right you can open something that is shell based when you
+1:24:34
+have the shell Okay.
+1:24:44
+No, no, we can connect from uh any device to any device be it uh in a be a
+1:24:51
+device that is part of LAN or UAN. But there is a concept called the other
+1:24:56
+device should be able to talk with other I mean I mean both the devices should be
+1:25:01
+able to talk with each other and that happens in two conditions. One when the
+1:25:06
+devices are in the same network. Second is when the devices are there on the
+1:25:11
+internet when they're facing towards internet. I'll show you an example for
+1:25:15
+that also but in the later part. Okay.
+1:25:24
+Could we download the file? We can transfer the file. But now we can't
+1:25:28
+download. There is something called SCP which we are going to see. Then I'll
+1:25:32
+show you how to uh transfer. Okay. Can we terminate connection from
+1:25:40
+server? Yes, from server side he can just terminate the connection,
+1:25:45
+right? He can use um any of the process uh management commands and he can just
+1:25:53
+uh terminate or connection termination based commands and terminate. He can do
+1:25:58
+that. Okay.
+1:26:08
+Right. And can you do one thing attendees
+1:26:12
+offline? I'll give you a task now. Attendees
+1:26:16
+online. Try this if you want to practice this. SH.
+1:26:24
+This is for attendees online. This is how you can practice attendees
+1:26:54
+uh online. Attendees offline. Go on to your Windows CMD. Please
+1:27:01
+all of you get into Windows CMD.
+1:27:20
+and connect to my Kali machine. After connecting to my after connecting
+1:27:28
+to my Kali machine, get into desktop location. On desktop location of my Kali
+1:27:33
+machine, create a file with your name. Okay,
+1:27:42
+try again. Just create a file with your name and
+1:27:52
+just close the connection. Anything that you do, I can see.
+1:27:59
+Okay. How to connect from Windows.
+1:28:10
+This is the command. Get into Kali first and run this
+1:28:16
+command. And on Windows CMD, try this. Launch Windows command prompt and try.
+1:28:48
+Yes, that is it. Uh that's all Gautam sir.
+1:29:12
+did that. I'll check. I'll check once everyone is done. I'll check
+1:29:48
+I dropped the same instructions in the chat.
+1:29:55
+I mean in the notes how to connect Windows from Kali. Okay,
+1:30:05
+my bad. I read it differently I guess. Uh for that you have to start SSH on
+1:30:10
+your Windows machine. Rishi sir I'm extremely sorry for the previous
+1:30:14
+question. uh if you want to connect
+1:30:21
+to Windows from Kali on Windows you need asset service which we don't have now
+1:30:29
+okay and I see a lot of files I I asked you to create files not folders or
+1:30:34
+directories uh who bar I see directory created file
+1:30:42
+who Raja Okay, I know um Ayapa I know.
+1:30:50
+Okay, Akil. I know. I don't know who's Akil.
+1:30:54
+Who's Ali? Uh who's
+1:30:59
+Israel? Okay.
+1:31:03
+Others? I see only few files. Uh only 1 2 3 4 5 6 7. What about others? Connect
+1:31:10
+to the machine and create a file with your name. By any chance are you all
+1:31:13
+creating the file in my home location? Why did you create files in my home
+1:31:19
+location? I see the files in my home location also.
+1:31:25
+Who's pavsv? Okay.
+1:31:32
+Who's ready? Ready.txt. You raj.txt.
+1:31:41
+Okay, I know Gautam I said desktop all of you created or
+1:31:49
+most of you of you created under home Kelly right and that's why I mentioned
+1:31:54
+this command that's completely fine you see after connecting get into desktop
+1:31:59
+and then create a file yeah you did others few of our friends created in
+1:32:06
+home ation. Is that clear rishi sir? Is that what
+1:32:13
+you were talking about earlier? Yeah. Okay. Fine.
+1:32:22
+So if it is done, good. If you're still doing it, you can do it. Meanwhile,
+1:32:25
+we'll go for a short uh break and after the break, we'll continue. If you want
+1:32:30
+to close, just use exit. Type exit in the shell that you have. You should be
+1:32:34
+able to exit. Okay. right? Are you all back? If you just
+1:48:15
+drop one in the chat is confirmation please. So we can continue.
+1:48:33
+I see more files now on my desktop location
+1:48:39
+Jurora and so on. Okay, I'm going to delete all these files now.
+1:48:51
+Okay, gone. And um are you able to connect to the Kali machine as such
+1:48:58
+attend is online? Okay. And the one that we have seen now
+1:49:04
+is not hacking. It is connecting. Okay. So you asking for someone's credentials
+1:49:10
+and they giving you credentials and u you using those credentials to gain
+1:49:15
+access to a account or machine is not hacking. Okay. So now let's do one
+1:49:21
+thing. Let's go and set up the two machines that we have shared yesterday
+1:49:24
+that you got from our friend Digshed. One is Pingu and other one is Chu. Let's
+1:49:30
+take Chu first. Just double click on this Chu machine. Do it along with me
+1:49:36
+please. When you double click on the machine,
+1:49:39
+you get a box like this. Click on finish.
+1:49:46
+When you click on finish, you will see something like this. Importing
+1:49:51
+appliance. That means the machine is being imported.
+1:49:59
+Done. Importing. Very good. Others please do
+1:50:03
+this along with me. There we go. My CHU is now on the
+1:50:29
+virtual box. Let's do the same to this Pingu. Let's double click on this Pingu
+1:50:35
+machine. When you double click on Pingu machine,
+1:50:39
+it shows something like this. Go with finish.
+1:50:50
+Same. Go with finish. Do it please.
+1:51:03
+There we go. I have both Chu and Pingu on the screen now. I mean on virtual
+1:51:09
+box. In my case it says Chu 1, Pingu 1, but in your case you only see Pingu and
+1:51:15
+Chu. Okay. Now, please start Pingu. Please start Pingu. Just click on the
+1:51:27
+machine and go with start. It should start the machine.
+1:51:59
+I'm getting this virtual box error. Change network settings. Click on that
+1:52:05
+and go with okay. Click on change uh network settings and go with okay.
+1:52:10
+That's it. It should boot the machine. These machines are command line
+1:52:15
+machines. They'll not have any graphical uh you know interface. They only come
+1:52:20
+with this command line interface. That means you can only use keyboard. You
+1:52:24
+can't use mouse. There we go. The machine is up.
+1:52:45
+If you're able to start the machine, well and good. Take down the machine's
+1:52:51
+username and password. You don't need to log in. Now, power off the machine and
+1:52:54
+note down this machine's username and password.
+1:52:58
+Pingu's username. I'm going to drop that in the chat or in
+1:53:02
+the notes. Username Joker. password Joker
+1:53:10
+lower case username Joker password Joker
+1:53:31
+once you're done with starting this Pingu I request you to start
+1:53:39
+chu. I request you to start
+1:53:45
+chu. But well before you start this
+1:53:52
+chu, click on settings, settings of chu
+1:54:00
+and see the network. Is it by default set to net?
+1:54:07
+Please keep it uh to net until I tell it to change. Okay, don't change it to
+1:54:13
+bridged. Let's keep it to net and go with okay.
+1:54:18
+And then start the machine, please. Start the machine.
+1:54:25
+Yeah. Are you all able to start the machine?
+1:54:44
+Chu. Yes.
+1:54:54
+There we go. The machine is booting up. Chu. Same command line machine. You
+1:54:58
+can't use mouse. You can only operate with keyboard as it is command line.
+1:55:09
+So to increase the size of the prompt, I'm going to use view virtual screen
+1:55:17
+scale to 150. There we go. It says show to login.
+1:55:26
+Show to login. Username is user,
+1:55:34
+password is user. Take down username user, password user.
+1:55:39
+I'm going to drop the same in the chat for your reference
+1:55:44
+and also in the notes. You see I'm in I'm inside the machine
+1:56:23
+now. Right. Are you able to log into the
+1:56:40
+machine now?
+1:56:44
+run a update. Sudo
+1:56:49
+a update. It will then ask for users password.
+1:56:56
+Provide the password as user. APD update is going to run without any
+1:57:02
+difficulties or issues because the network is set to NAT. And this is the
+1:57:06
+very reason behind me asking you to set the network to NAT itself.
+1:57:13
+username user password user then run sudo apt update then it will ask for
+1:57:18
+user's password type that password then it goes and updates
+1:57:45
+Is it done? Type if config to check the IP address
+1:58:01
+of this machine please. And it says if config not found that
+1:58:07
+means if config by default is not there but you can get it by installing
+1:58:12
+something called net- tools. So run this now.
+1:58:17
+apt install net- tools
+1:58:23
+sudo ap install net- tools
+1:58:28
+the moment you type if config it is going to show you what needs to be uh
+1:58:34
+the command to get this if config a install net hyphen tools
+1:59:14
+These are the two commands that you have to run on your site.
+1:59:20
+Once you run confirm me, done. Good.
+1:59:29
+If you set the network to bridged, you may face some kind of difficulties when
+1:59:33
+you try to run these two commands. So now it's time to start SS service.
+1:59:43
+First let me check the IP address of this machine using if config. As we have
+1:59:47
+this net- tools installed, we should be able to run if config. You see it says
+1:59:54
+10.0.2.15. Even you'll have the same IP because we
+1:59:59
+are there on the net. Don't worry about it. Now let's try to
+2:00:05
+start such service. To start such service, what is the command that we
+2:00:10
+have talked about earlier? sudo
+2:00:13
+service ssh start. But you see it says fail to
+2:00:20
+start SSH. Because you need SS. Not found.
+2:00:27
+As such server service is not installed on this machine by default. In case of
+2:00:32
+Kali machine since the server service is by default installed the moment I typed
+2:00:38
+sudo service ss at start it was getting started but here the service is not
+2:00:43
+installed. So so we have to install the server service first. So how do we
+2:00:48
+install the server service? abd install
+2:00:54
+open sshy- server. This is the command that will
+2:01:00
+help us in starting the service
+2:01:07
+apst install. Open sshy- server. This will help us in
+2:01:17
+installing or setting up SS server service and eventually we can start the
+2:01:21
+service also. You see the command on my screen. Just
+2:01:31
+run that Done.
+2:02:07
+Now you can start the service. Sudo service s start. And if we then look
+2:02:14
+into the status, we should be able to see the service running or active.
+2:02:32
+These are the two commands that you have to run. After you running these two
+2:02:35
+commands, don't do anything. Just sit back, relax. I'm going to talk about few
+2:02:41
+things and try to understand them. Once I'm done with talking about few of the
+2:02:45
+things that we haven't addressed such, I'll give you time so that you can
+2:02:48
+practice. Don't do any of the things that I'm going to do now.
+2:03:13
+Done. Is this service running on your side? I dropped all the commands in the
+2:03:18
+notes also. If in case if you missed on my screen, you can look into the notes
+2:03:23
+and find out the commands. Okay, hope it is done.
+2:03:42
+Now I would like to connect to this
+2:03:47
+chu right from my Kali machine. How do I
+2:03:53
+connect? Tell me on Khal's shell. I'm going to run SSH
+2:04:01
+username of Ch2. What is the username of chu
+2:04:05
+user and remember I'm not checking the conditions the four conditions that we
+2:04:09
+have talked about earlier. I'm not checking them because I know that those
+2:04:13
+four conditions will be uh you know compiled right uh so I'm not going to
+2:04:19
+check those conditions. It's not like you have to check those conditions every
+2:04:22
+time but just to make you understand uh that those conditions should be met well
+2:04:28
+before you take advantage of such I talked about them but not every time
+2:04:31
+when we try to connect to a machine through such we'll be uh going and
+2:04:35
+checking those conditions remember that. Okay. Now the command is sh
+2:04:40
+username at the rate IP. Username is user and the IP address is
+2:04:50
+1 dot. What is the IP address of my chu?
+2:04:59
+It is a NAT network. Right? So first what I'm going to do is I'm going to
+2:05:03
+change the network to bridged
+2:05:07
+bridged promiscuous mode allow all. Okay. And then if I check the IP do we
+2:05:15
+have the latest IP? Come on give me the IP.
+2:05:22
+Yeah.129 is the IP address that I got for this
+2:05:25
+choto machine. Can see right. So I'm going to connect to this machine now
+2:05:30
+from Kali machine. Yes, I would like to connect and the
+2:05:37
+password is user. There we go. I'm connected to chu
+2:05:43
+as which user? User. So if I say who am I? Shows user
+2:05:49
+and if I say host name shows chu. Where am I? Users home location. So we
+2:05:56
+configured ssh such properly on this particular chu machine and using such we
+2:06:02
+able to connect to chto machine from kali machine. Now let's go and
+2:06:08
+understand few things about such like I said don't do any of these things along
+2:06:13
+with me please. Now
+2:06:17
+you know what easiest way to gain access to any machine is by taking advantage of
+2:06:23
+misconfigurations. Misconfigurations like using default
+2:06:28
+username password right or misconfigurations like reconfiguring
+2:06:33
+services like such badly. It is always important to configure
+2:06:39
+sensitive services like SS such properly or securely and that is what we are
+2:06:44
+going to do under SSH secure configuration.
+2:06:50
+Right? I already gave you an example on what happens if your services like SSH
+2:06:58
+is badly configured. I talked about one of the example which I faced in the
+2:07:04
+session from a student. It connected to my machine because I was using default
+2:07:08
+username and password. Right? Never ever use default username and password. If
+2:07:15
+you do that is one of the very very bad configurations that you're having no
+2:07:21
+matter what that machine is, no matter what the service is. How many of you
+2:07:26
+changed router admin password? Router's default admin password. Okay.
+2:07:33
+Others if you have a Wi-Fi at home so if you
+2:07:39
+have a router how many of you changed routers admin panel password you changed
+2:07:44
+it okay like if anyone is having if not you
+2:07:50
+have to change okay and let's say you have a CCTV at your home and you're
+2:07:56
+using the default usernment password attackers can easily find such CCTVs and
+2:08:01
+they can post such touch CCTVs on different sites. You know what? There
+2:08:06
+are a lot of sites where you can find all badly configured CCTV cams, right? I
+2:08:13
+think all of you are very very curious in streaming the CCTV cams of others.
+2:08:18
+Yes or no? You're not interested. Okay, I thought of showing you something but
+2:08:23
+I'm not going to show you now. Okay, then you should let me know that you're
+2:08:28
+interested. Why to hide? There is a site called insectcam.
+2:08:36
+OG. Okay. Cars.
+2:08:44
+So, this is the site where we can find a lot of insecure cams or badly configured
+2:08:50
+cams. Cams in different countries, places, cities uh based on different
+2:08:56
+manu manufacturer also. Right? So, we'll go with u countries. I'll go with India
+2:09:02
+first. In India, they are able to find 27 camps which are badly configured. And
+2:09:07
+you can see few of the camps are from Delhi, uh, Shiridi, Surat, uh, Nelor,
+2:09:13
+Chennai. I'll show you, uh, Bangalore. He is he playing with dog
+2:09:18
+like let me see that's a live cam. And so she's doing something here. And they
+2:09:28
+they are to that that's real like what do you think
+2:09:35
+that's live you see that is from Bangalore um this is from
+2:09:46
+Nellor I think this is a factory cam um no we can't find out exact location
+2:09:52
+unless we are spending some time why do we need exact locations No, we don't.
+2:09:58
+So, this is a factory where we have the live cam. Again, if I dig deep and do
+2:10:03
+some kind of research, we can find out this is a office cam
+2:10:09
+and yeah, I don't know.
+2:10:15
+And again, I I think these two cams belongs to same office. Mumbai, Mumbai
+2:10:20
+and the Infra looks same. Yeah, they they are doing so
+2:10:28
+they're doing work. Again, all these camps belongs to one factory only in
+2:10:32
+Nelor. I see that by looking into the area and all that. Delhi camps, Luckno
+2:10:37
+cams we have. And do we have any camps in Hyderabad? Okay. No, Chennai.
+2:10:44
+There used to be cams from Hyderabad also but they're not listed. This is a
+2:10:47
+toll cam if I'm not wrong. From Mumbai. Yeah, it's a toll cam.
+2:10:53
+And uh we can go with other countries also and places also. For example,
+2:10:58
+uh beach. Let me see the beach cams. I think a few of the camps are from
+2:11:03
+other countries where it is night there. And you can see
+2:11:07
+and all these cams are listed here because they're badly configured. Most
+2:11:12
+of the camps are having default username password and few of the camps are having
+2:11:16
+uh you know no password at all only username.
+2:11:27
+You see live stream like that you can go through different
+2:11:41
+places also and manufacturer also out of all these this is my favorite
+2:11:46
+manufacturer so let me just click on this this requires only username we
+2:11:51
+don't need any password right in 99% of the times. So there used to be a lot of
+2:11:56
+cams under this manufacturer but seems like most of them are now removed. So if
+2:12:01
+I just um click on this it will take us to this particular login page. You see
+2:12:06
+uh we only have the username mentioned right? So if I just if if I just click
+2:12:10
+on login obviously that is login or sign in. So if I just click on that, it takes
+2:12:15
+us to the control panel. But it requires a browser that has uh a flash player. I
+2:12:21
+don't have the flash player added here, but I have a browser which has that. So
+2:12:26
+let me uh see where I can show you something.
+2:12:52
+I think I have a browser, but This is the browser with this U flash
+2:13:26
+added and it shows the live stream. You see,
+2:13:32
+seems like they have uh four cams, only four cams. I can just monitor and do
+2:13:38
+whatever I want. I have the settings also. Sometimes
+2:13:44
+we'll have 16 cams, more than that also. Uh one there was one time where we were
+2:13:49
+exploring this particular website in one of the batches. We got access to a real
+2:13:55
+estate office in Madapur. It has 16 camps, right? And all of those camps
+2:14:00
+were having mics also, right? So you can explore this site whenever you get time.
+2:14:05
+I'm I'm 200% sure that you're going to explore this site. Okay. No. Okay. It's
+2:14:14
+up to you. that you can give it a try whenever you get time. So again if
+2:14:18
+anything is badly configured it will be this bad. Again this is one way to find
+2:14:22
+the CCTV cams which are badly configured. There are any number of
+2:14:25
+other ways also. Anyways that is the reason why it is very very important to
+2:14:31
+configure the services like SSH in a secure way. So let me show you how to do
+2:14:37
+that. SSH
+2:14:41
+secure configuration.
+2:14:45
+Right. Step number one to make sure that SSH is
+2:14:50
+securely configured or properly configured is
+2:14:57
+always use latest
+2:15:02
+operating system or
+2:15:08
+software. Right? Say you're using old operating
+2:15:12
+system. Old operating system comes with a lot of vulnerabilities. Attackers can
+2:15:18
+take advantage of those vulnerabilities to compromise the machine very very
+2:15:22
+easily. Right? So always try to use latest operating system. Not only that,
+2:15:26
+it applies to softwares also. On your machine there will be any number of
+2:15:30
+softwares or any number of tools. Make sure you're using latest softwares and
+2:15:35
+latest tools. Right? Again, how do I find out what is the operating system
+2:15:41
+that is running on my CH2? What is the exact operating system that is running
+2:15:46
+on my CH2? How do we find out? UNM will help us in
+2:15:52
+finding out the kernel. I would like to find out the operating system
+2:15:55
+information. Very good. It is
+2:16:00
+it is etc uh /osphen
+2:16:05
+release right this is the file inside which will have information about the
+2:16:09
+operating system look at this the operating system which is uh being used
+2:16:14
+to run this show to is Ubuntu 18.0.46 4.6
+2:16:20
+right can you find out the latest version of Ubuntu please what is the
+2:16:26
+current or latest version of Ubuntu that is there on the I mean in the market or
+2:16:31
+on the internet can you find out okay 2610
+2:16:41
+and look at this it is somewhere in 18.0.4 for means quite old, right? Since
+2:16:48
+it is old, if someone figures out this information, they can take advantage of
+2:16:53
+vulnerabilities, right? Not only this, since I'm using old operating system,
+2:17:00
+there is a very good chance where it may be using old repositories. What is a
+2:17:06
+repository? A place where Linux stores its applications.
+2:17:12
+When we use AP to get applications or tools, it goes on to repository to get
+2:17:17
+repository to get the tools, right? So since the operating system is old, what
+2:17:22
+if it is using old repositories which has old tools? Okay. So that means I'm
+2:17:27
+using old operating system, old tools and that makes hacker's job easy where
+2:17:35
+he can take advantage of misconfigurations on my tools or
+2:17:38
+operating system itself to compromise the machine easily. That is the reason
+2:17:43
+why it is always recommended to use latest operating system or software. If
+2:17:49
+you're using late old operating system because of compatibility issues at least
+2:17:54
+try to use latest softwares make sure you're using
+2:18:00
+latest repositories repositories information on
+2:18:05
+Linux machines can be found inside this particular ATC apt sources list
+2:18:14
+here right so make sure the repository's
+2:18:18
+information is latest. So this is where it goes on to
+2:18:23
+to get the tools whenever you use a make sure this deposit's information is
+2:18:30
+uh you know updated latest. Got it? So that's about the first configuration
+2:18:36
+that we have to go through. You might come up with a question like even though
+2:18:40
+we know that this uh choo is running on older uh operating system why are we
+2:18:46
+still using it? There is a reason right we are using this to understand
+2:18:51
+different concepts right but if it is a real machine that you would like to use
+2:18:56
+in operating system it's not recommended to use an operating system which is
+2:19:00
+running this old version right so but in this case like I said we're using it on
+2:19:07
+purpose okay next
+2:19:14
+always change
+2:19:19
+login or
+2:19:27
+banner message.
+2:19:32
+Whenever we try to log into any any machine through services like SSH or
+2:19:38
+FTP, it shows some kind of message. That message may give us a lot of information
+2:19:43
+about the machine. For example, I'll log out from this show to I'll log
+2:19:50
+in again. You see,
+2:19:57
+it gives a lot of information about the machine like welcome to Ubuntu so and so
+2:20:01
+and so and so information. It also says latest version is so and so. Did I ask
+2:20:06
+for this information? No, I did not. Then why is it giving this information?
+2:20:10
+Right? I can use this information to perform various attacks. Yes or no?
+2:20:15
+Revealing this kind of information is not a good habit. Right? Not only here,
+2:20:22
+right? Sometimes here also the information will be shown.
+2:20:26
+You see? So it's important to hide this kind of
+2:20:34
+information, right? So how do we hide this information?
+2:20:39
+Simple. We have to change the banners. We have to remove the banners, right?
+2:20:44
+How do we do that? To do that, we are going to concentrate on
+2:20:49
+three different locations. One is ATC issue. Under ATC location, there is a
+2:20:56
+file called issue. We have to concentrate on that. Under ATC location,
+2:21:00
+there is a uh file called MOTD. We have to
+2:21:05
+concentrate on that. Under very same ATC location there is a directory called
+2:21:10
+update md.
+2:21:15
+We have to concentrate on this also. By concentrating on these three
+2:21:22
+locations we can change or remove the banners. Let's start with etc issue.
+2:21:27
+Okay. I'm on cha
+2:21:32
+sudo nano etc
+2:21:37
+issue. You see this information I'm going to
+2:21:43
+remove this complete line inside nano which is a default text editor in most
+2:21:48
+of the Linux machines. To remove a specific line I can use control K gone.
+2:21:54
+Instead of this I would like to add something else. For example,
+2:21:58
+uh let's say hi I'm show
+2:22:04
+something like that. Okay. Done.
+2:22:11
+One thing is done which is modifying this etc issue file. Next
+2:22:17
+under etc location we have to check whether there is a file named as md.
+2:22:24
+Do you see any file named as MOTD? No. That means we can ignore. If it is
+2:22:35
+there, whatever information is part of that we have to remove. Right. Next.
+2:22:40
+Next thing is we have to get into this directory which
+2:22:45
+is etc update MTD. D and we have to remove every single thing that is part
+2:22:51
+of that etc update -d.d D. You see bunch of files are there inside this. How do
+2:22:59
+we remove all of them at once rm - r star? It removes everything that
+2:23:06
+is part of current location recursively. Yes or no? Gone.
+2:23:12
+Now if I exit out of this and try to connect
+2:23:17
+to the machine again, do we have any information about
+2:23:22
+operating system now? No. Moreover, if I go back to this machine
+2:23:31
+and if I log out again, you see that message is now changed to hi, I'm Chu.
+2:23:36
+Right? In the same way, when someone logs into this machine through SSH, I
+2:23:41
+would like to greet them with some kind of message. You know what I can do? I
+2:23:46
+can create a file inside this etc location. Inside this CTC location, I
+2:23:51
+can create a file with the name md inside this. Whatever message I add,
+2:23:58
+they'll be used to greet the person who's trying to log into my machine
+2:24:02
+through SSH. Okay, for example, uh, hi
+2:24:11
+mow, welcome to my world. Something like
+2:24:19
+that. Okay. Exit.
+2:24:24
+And now if we connect again, you see that.
+2:24:30
+Hi, I'm Chu. Welcome to my world. Okay. So, by modifying the contents inside
+2:24:36
+this etc issue, we'll be able to change the information that is part of this
+2:24:40
+main login screen. By creating a file and adding contents inside this md
+2:24:47
+we can greet someone who are trying to login through SSH and by removing
+2:24:51
+everything that is part of this ATC update md.d
+2:24:56
+we can make sure the SSH is not revealing any sensitive information when
+2:25:00
+someone logs in through SSH. Okay. So that is about changing the login or
+2:25:05
+banner messages. Right. So up until this part, do we have
+2:25:10
+any questions? Okay.
+2:25:22
+All right. Others any questions any doubts
+2:25:29
+now do this on your side please only try this one
+2:25:36
+so I'll give you steps to do this give me a second in the notes itself I'm
+2:25:40
+going to add because after you doing this I'm going to introduce you to a
+2:25:44
+challenge uh platform so first I want you to complete this so complete this is
+2:25:58
+well before you do this change network to
+2:26:04
+bridge. Okay.
+2:27:10
+Okay. In the north, please. So try
+2:28:29
+I dropped all the steps in the notes. Please follow the instructions and
+2:28:33
+complete Okay. Is it done others?
+2:35:55
+Right. So, let's move on. Let's continue. Let's talk about something
+2:35:59
+called um over the wire. There is a platform
+2:36:05
+called over the wire from where we can get the challenges based on the Linux
+2:36:09
+commands that we've talked about so far. Okay. So, let me take you onto this over
+2:36:14
+over the wire. We'll continue this sh configuration the next session. Let's
+2:36:18
+keep this aside. I'm going to search over the wire on my
+2:36:22
+browser. You see we have overthewire.org.
+2:36:26
+It has war games. War games doesn't mean PUBG. See what is something like that.
+2:36:31
+Different war games don't do something like that. So on the left hand side you
+2:36:36
+see we have banditas and so on. I'll go with bandit.
+2:36:41
+The bandit we have different levels. Okay. So you can complete these levels
+2:36:46
+very easily. Let's start with level zero.
+2:36:51
+The goal for this level is the goal of this level is for you to log
+2:36:55
+into the game using SSH. The host which you need to connect is this. We have
+2:37:01
+seen how to connect through SSH when we have an IP address. But we can connect
+2:37:05
+when we have the domain name also. And the port the SH service is running on
+2:37:10
+triple20 here. But usually and by default it runs on 22. Intentionally
+2:37:16
+they're running it on triple20. username is banded, password is banded. Once you
+2:37:21
+logged in, go to the level one page, which is this one, and find out how to
+2:37:26
+beat level one. Aa either I'll go on to my Windows cmd or
+2:37:30
+my Kali's shell. Uh I'll go with um any one shell. Anything is fine.
+2:37:38
+As Ch2 is logged in on my Kali, I don't want to complex things. So, I'll go with
+2:37:42
+Windows CMD here. SSH, what is the username that they're telling us to use?
+2:37:49
+Bandit zero bandit zero at the rate domain name
+2:37:57
+bandit.labs.overthewire.org OG
+2:38:01
+then port to specify the port it is P equal to
+2:38:07
+zero. If the port is 22, we don't need to mention the port. If it is something
+2:38:11
+else, we have to specify that. And what is the password? Bandit zero.
+2:38:18
+So yeah, let me mention that. And there we go. I'm done with level
+2:38:26
+zero. I'm connected to the server. Now what is level one? I click on level
+2:38:33
+0 to one. What is the goal of this level? The password for the next level
+2:38:38
+is stored in a file called read me located in the home location. Use this
+2:38:43
+password to log into bandit one using sh. Whenever you find a password for a
+2:38:48
+level, use sh on portal20 to log into that level and continue the
+2:38:54
+game. Acha they also give us some kind of tips and the commands that will help
+2:38:58
+us in solving this level. Okay. Sometimes they'll give us articles also.
+2:39:02
+So if I use ls you see a file with the name
+2:39:07
+read me cat readme. It says congratulations on your first
+2:39:14
+steps into the bandit game. Please make sure you have uh read the rule set so
+2:39:19
+and so and some information is there which like rules and all that.
+2:39:26
+All I need is password for now. This is the password.
+2:39:30
+So copy and how do we log into bandit level one?
+2:39:36
+As mentioned there whenever we whenever we get the password we have to go with
+2:39:41
+bandit and the level. So, I'll go with one
+2:39:46
+and the password. I think it's not pasted properly.
+2:39:57
+Yeah, you see that bandit one. Now, what we have to do 1 to two.
+2:40:06
+The password for the next level is stored in a file called hyphen located
+2:40:10
+in the home directory. Acha where am I under home location only
+2:40:19
+ls you see there is hyphen that is a special type of file hyphen is a special
+2:40:25
+type of file our goal is to see the contents of this I don't know how to see
+2:40:30
+the contents of this kind of files in that case you see you can try commands
+2:40:34
+like this we also have some kind of helpful reading materials either I can
+2:40:39
+go and uh do Google search for dashed file name some something like that it
+2:40:44
+gives information about how to see the contents of such files and all that or
+2:40:49
+else you see advanced bash scripting guide
+2:40:56
+here also we can find out I prefer the first one I'm lazy enough to go and go
+2:41:01
+through all this so I'll go with the first one Gemini is going to help us I
+2:41:05
+guess it says cat
+2:41:12
+um cat dot slash and the file name is going
+2:41:16
+to help us it seems so let's see or else something like this
+2:41:23
+is going to help us I don't know we'll check now
+2:41:32
+cat dot slash what is the file name hyphen
+2:41:39
+This is what they're telling us. I don't know whether this is going to help us or
+2:41:43
+not. But according to what they have mentioned here, that should help us.
+2:41:47
+What do you think? Is it going to help? Be positive like that. Even if it is not
+2:41:53
+working, it's okay. Boom. It worked. Right. So, we got the
+2:41:58
+password. Now, what to do? Level two
+2:42:03
+three. Right. From here on, you solve. Okay. So whenever you get time try to
+2:42:10
+solve as many levels as possible. It's not like you have to solve them all. I
+2:42:14
+mean solve all these levels. The reason behind me wanting you to try all these
+2:42:20
+is on the go you learn a lot of new things. For example, we did not know
+2:42:26
+that there is something like hyphen which is a file. Now by going through
+2:42:31
+this all only I got to know and we may see this kind of things when we try to
+2:42:35
+solve CTF missions. So that is the reason why try to solve these levels. Um
+2:42:41
+based on the information that I have from the previous batch students I have
+2:42:46
+seen attendees reaching 15 or 16 that's it. After that they stop. Let's say
+2:42:52
+you're not able to solve any level. Okay you can do Google. If you go and search
+2:42:57
+like bandit level 16 or let's say 15 walk through you'll get the solution.
+2:43:03
+Complete that level and move on to the next level. Okay, try on your own first.
+2:43:08
+If you're not able to solve, take help. Then move on to the next level. You'll
+2:43:12
+be able to see bunch of uh YouTube tutorials also, right? But whenever you
+2:43:17
+get time, at least spend 15 to 20 minutes like join the session bit early
+2:43:23
+like 1 1:00 or something like that and or 1:30 at least and utilize the time to
+2:43:29
+practice these. Okay. So yeah, I'm going to drop this in the chat for your
+2:43:34
+reference. I'll be asking about these in the next session itself. In the upcoming
+2:43:40
+sessions I'll ask but but still I want to know whether you tried this or not.
+2:43:46
+In the next session I'll ask so today after the session whenever you get time
+2:43:51
+write please. All right. So you have 8 minutes of time
+2:44:10
+utilize this time for Q&A. you have any questions please do let me know and
+2:44:14
+please make sure that you're done with the practice of the configuration that I
+2:44:19
+have shown you this one right so any questions any doubts we have regarding
+2:44:24
+what is covered in today's session or in the previous sessions
+2:44:50
+All right. So, I'm going to pause. I mean, I'm going to stop the recording.
