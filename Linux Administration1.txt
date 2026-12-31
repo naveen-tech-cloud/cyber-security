@@ -1,0 +1,1995 @@
+
+0:06
+Good afternoon and let's start sorry module three which is Linux
+0:12
+administration. So far we have talked about Linux
+0:16
+essentials where we covered the essential concepts or essentials uh
+0:21
+under commands. Now we'll be completely concentrating on administrative part of
+0:28
+Linux which all starts with user management, group management,
+0:34
+permissions, configurations and so on. Right?
+0:39
+So we don't have any theoretical concepts for now in this particular
+0:44
+module. We'll come back to the theoretical part later. So for now
+0:50
+without wasting any time let's dive into the practicals.
+0:54
+I request you to please start your Kali machine by setting it to bridged
+1:00
+adapter. I think in the last session we have talked about types of adapters or
+1:06
+types of networks. By any chance if you have configured it to NAT or NAT network
+1:13
+kindly set it back to bridged Let's start with user management first.
+1:53
+So before we directly dive into user management on this machine, there are a
+1:58
+few things that we have to talk about. So I launched this particular shell as
+2:03
+Kali user. As you can see it says Kali as username, Kali as machine name. So if
+2:09
+there is any other way to find out what is the user that is used to launch this
+2:15
+particular shell, we can take advantage of a command called who am I. This will
+2:21
+let you know who you are on this particular shell and I'm Kali on this
+2:25
+particular shell or terminal. Right? Not only this, say I would like
+2:31
+to find out current users user ID, group ID and also the group that he's part of.
+2:39
+You know what I can do? I can take advantage of a command called ID. ID as
+2:46
+command will help us in figuring out the current user's user ID, group ID, and
+2:52
+the groups that he's part of. Let me show you what exactly it shows. You see
+2:59
+current user is Kali and his user ID is 1,000. Like I said in the last session
+3:06
+or before that each and every user will have a unique ID called UID which is
+3:11
+also known as user ID using which we can uniquely identify the user or user
+3:16
+identity. So on this machine we have a user named as Kali and his user ID is
+3:23
+1,000. Let me give more information regarding the user ids.
+3:31
+Remember user id zero always belongs to root from
+3:38
+1 to 39 user ids always belongs to system users
+3:51
+thousand and above thousand
+4:00
+belongs to system I mean general users or normal
+4:06
+users like the users that we create or the
+4:10
+users that we commonly use like regular human users. Okay. Not only that
+4:17
+how we have user ids for each and every group that is part of this Linux machine
+4:23
+we'll have something called G ID called group ID. To uniquely identify the group
+4:29
+we have GD or group ID. Each and every machine a Linux machine will have zero
+4:39
+for root group. Root group will have zero. Right? Next
+4:48
+groups that belongs to system will have this G
+4:59
+1 2 3 9 1 th00and and above 1 th00and will be given to normal or general
+5:10
+groups the groups that we use or deal with
+5:14
+regularly. Okay. Now
+5:21
+look at this. Current user's user ID is 1,000. He's part of a group called Khal.
+5:27
+In the group ID is also 1,000. Along with that we also have other groups. You
+5:34
+can see groups like Khalib, ADM, Dial Out, CDROM, floppy, sudo, audio, dip,
+5:44
+video, plug dev, users, scanner, wireshark and so on. There are a lot of
+5:54
+groups that he's part of, right? And when we talk about groups, we have
+6:00
+to talk about two types. What are they? primary group and secondary group.
+6:11
+Primary group, secondary group. Any group that is
+6:18
+created along with the user with the same name as username is what called as
+6:24
+primary group. For example, let's say I created a user named as Kali. When I
+6:29
+create the user named as Kali, it goes and creates a group named as Kali. And
+6:34
+the Kali user will be part of that particular group by default. That will
+6:38
+be called as primary group. The group which we create or which is created when
+6:44
+we the I mean when we create the user account and where the user will be added
+6:48
+by default. Okay. Secondary group means the group which we add the user on to
+6:56
+after the creation. For example, let's say I created a user named as
+7:03
+Chini. Along with this user account, a group will be created
+7:22
+a group called Bunny. Okay, I randomly created a group
+7:28
+called Bunny on my machine. And I'm adding this Chini onto Bunny. So Bunny
+7:34
+will be Chin's secondary group. You get it? Because I'm adding this user onto
+7:41
+some other group other than his primary group. Okay. So this is primary group
+7:47
+and this is secondary group. For example, let me create a usernamed as
+7:52
+let's say um what do we go with? Jen. Okay. Let's
+7:57
+say I created a usernamed as Jenth. When I do that,
+8:01
+a group will be created for this like Jenth group. Okay. What is the primary
+8:08
+group of Jenth? Jen, right? Let's say I added Jayen onto a group called Bunny.
+8:17
+So Bunny will be Jan's secondary group. You get it? We'll talk about this in
+8:23
+detail. But just to make you understand, I'm talking I'm talking about that or
+8:27
+giving you examples. Now look at this. Khali's primary group is
+8:33
+Kali. But look at these groups. He's also part of bunch of other groups like
+8:38
+ADM, dialout, CDROM. What are these? These are all secondary groups of Kali
+8:46
+like that we'll have primary groups and also secondary groups. Not only this, if
+8:53
+I just use ID and the username, it also gives the same information about the
+8:59
+specific user that we uh specify or mention. If I just use ID, it gives
+9:05
+current users information. But if I use ID and some other user, let's say root,
+9:10
+it gives that user's information. You see what information it is giving this
+9:16
+users user ID, group ID, and the groups he's part of. What groups is he part of?
+9:24
+A group called root. He's part of a group called root.
+9:32
+Very good. Superb. Right now, not only that, let's say I have some other user
+9:39
+and if I want to get information about some other user, that also I can do. ID,
+9:43
+username. It goes and gives information about that user's user ID, group ID, and
+9:50
+the groups he is part of. Right, that is about ID command. Now, let's
+9:56
+talk about some important files on Linux machine.
+10:17
+One important file that we have to talk about is
+10:22
+ATC pass WD. Next ATC shadow
+10:28
+ATC group
+10:32
+ATC G shadow.
+10:37
+Okay, let's start with ETC pass WD. What is
+10:42
+this etc pass wd simple let's say on the Linux machine
+10:48
+you want to see how many users are there you also want to see what are those what
+10:53
+are those users then you would look into etc past beauty right say you gained
+10:59
+access to a Linux machine or you hacked a Linux machine and in that machine you
+11:04
+want to find out how many users are there and what users are there you would
+11:08
+immediately look into this etc pass WD it won't reveal passwords it only
+11:14
+reveals usernames right and you know what getting information about users is
+11:20
+going to help us a lot in most of the cases for example let's say there is a
+11:25
+usern named as John sometimes John's password will be John itself you get it
+11:32
+so having information about usernames is also going to help us a lot anyways let
+11:37
+me take you on to the contents of etc pass WD etc
+11:44
+pass WD CAT etc pass WD will show us the contents of this have we seen this
+11:51
+before anywhere we have seen this right so
+11:58
+first thing that you see or the first field that you see is nothing but
+12:05
+username then what we have is a field which says X or which has X. You
+12:15
+know what? Long long ago, so long ago, the passwords of the users used to be
+12:21
+stored inside this etc pass WD file only. But for security reasons, they
+12:27
+started saving the passwords or storing the passwords inside some other file
+12:31
+called etc shadow. If you see X here instead of password, that means the
+12:38
+user's password is being stored inside a file called etc shadow. Right? Next,
+12:46
+users ID. His group ID, right? He's part of a group by default and that we call
+12:54
+as primary group. And the primary group ID is being shown. What is it? Zero. his
+13:03
+uh full name and other details like you know address, room number and so on.
+13:07
+Okay. Then we have his home location. What's the home location of root /root?
+13:13
+It is he he's having a shell called jet shell. Speaking of shell, did you add
+13:20
+the banner in the last session? Okay. Did you share the screenshot on
+13:27
+discord? You why
+13:32
+attend is online? I checked discord and I see only
+13:37
+uh couple of screenshots. Not couple like a lot but I still feel like few
+13:42
+screenshots are missing. May I know why? Why there are no screenshots from other
+13:49
+attendees? Why we have screenshots only from few attendees?
+13:55
+Okay, moving on.
+13:59
+You see we also have information about other users like Kali. Again his
+14:05
+password is stored inside ATC shadow. User ID is 1,000 group ID is 1,000. Home
+14:15
+location is home and his shell is jet shell
+14:22
+right and he's not having any full name and seems like he's not having any
+14:28
+details like address, contact number and all that. That's okay. That's completely
+14:32
+fine. So that's about etc pass WD. Not only that, there is one more method
+14:39
+to find out the normal users. If you want to find out all users on the
+14:46
+machine, you look into this etc. Pass WD, right? Let's say I would like to
+14:50
+find out normal users or general users. Then I can get into home location/home
+14:56
+is where you can find the home locations of different users. Right? For example,
+15:01
+cd/home ls. You see a home location for kali.
+15:07
+What is the meaning of that? There is a usernamed as kali.
+15:12
+Okay. But remember this is not a good practice because not every normal user
+15:19
+will have a home location. Right? There can be a user with the name Chini with
+15:24
+no home location. That doesn't mean there is no user named as Chini. So this
+15:30
+is an alternate to check the normal users but you always need to prefer
+15:38
+looking into this etc past deputy to find out users information. Right?
+15:41
+You'll get to know what I'm talking about very soon in today's session. Next
+15:49
+ATC shadow.
+15:53
+ATC shadow is where we'll be able to see the user's password hashes.
+16:00
+Passwords will never be stored in plain text.
+16:05
+It can be on a machine or a database. Passwords always be stored in the form
+16:11
+of hashes. Why? For example, let's say someone got
+16:18
+access to the password hashes. They can't see the plain text, right? When
+16:24
+they can see the plain text, only when they crack the hash, right? For security
+16:29
+reasons, for making sure that others are not able to use the identified passwords
+16:35
+easily, we always store passwords in the hashed format. Okay, I don't know
+16:42
+whether you heard this or not. We often uh hear or see on the news or articles
+16:48
+saying data breach like Swiggy data breach, hatway data breach, Instagram
+16:54
+data breach. What is the meaning of that?
+16:59
+Applications or platforms or companies store customers data on something called
+17:04
+database. You all know database. So if the database is compromised or
+17:10
+hacked by attackers that is what called as data breach. Datab breach means the
+17:16
+data that is part of database is leaked by attackers or got access to attackers.
+17:22
+Right? You can check whether your
+17:28
+email is part of any data breach or not. You know by going on to have I been
+17:34
+pawned this one right? By going on to this particular site you can check
+17:40
+whether your email is part of any data breach or not. Can I get anyone's email
+17:45
+ID please? Yeah. Can you spell it?
+17:53
+This one six. Please note that this is getting
+18:00
+recorded and this can be mischused by others. You're okay, right?
+18:10
+Okay. Zero data breaches. It is not part of any data breach others.
+18:21
+Can you spell it? KK
+18:29
+K okay k
+18:33
+16 zero data breaches okay next
+18:47
+can I get anyone's email ID please r a
+18:53
+Yeah. After Raj Shaker
+19:03
+Okay. Uh, okay. Okay. Thank you.
+19:14
+It is part of a data breach. I don't know what that is.
+19:18
+One win. Is that a betting platform? You have any account in this one win? It
+19:25
+seems like you do. And uh seems like attackers hacked or got access to data
+19:31
+the data that belongs to one win database where they got access to all
+19:36
+these details of customer or customers or you know people who uses that right
+19:43
+like data uh dates of I mean uh date of birth is uh leaked it seems uh of the
+19:48
+users email ids locations IP addresses passwords and also contact numbers. No
+19:55
+worries, they did not get your password in plain text in I mean as far as I know
+20:02
+mostly they got the hashed version of your password because you take any
+20:06
+platform they always try to store the passwords in hashed format but still if
+20:12
+you're someone who uses same password on multiple platforms I recommend you to
+20:18
+change your password now right so you do betting
+20:24
+generally really asking. Okay.
+20:28
+Okay. Okay. I I'll share this is the one. Have I
+20:38
+been pawned? Anyone else? Can I get anyone's email
+20:43
+ID? Sometimes we see bunch of platforms you know uh where the breach is when I
+20:50
+provide the email can I get any email id please
+21:02
+okay fine you can check it on your own if you don't want to share the email id
+21:06
+that's completely fine okay I got an mail.
+21:13
+Did you check already? I'm giving it uh no dub smash. Okay.
+21:20
+Uh our friend is have having an account on dub smash it seems and uh hackers got
+21:27
+access to the data that belongs to the data pace of dub smash and uh in that
+21:33
+hackers got access to email ids, locations, names, passwords, contact
+21:38
+contact numbers, languages and also usernames.
+21:43
+Very good. Right.
+21:51
+There is problem for sure it is a problem.
+21:55
+You can't stop something that is already done. You can als you can only protect
+22:00
+yourself from this kind of activities in the future. Okay. Simple.
+22:06
+Just first thing that you have to do when you come across this kind of data
+22:10
+breach information is change your password.
+22:15
+Right? If this account is no longer being used, just delete it.
+22:21
+That's it. Right? In the future, if you want to not fall for this kind of
+22:28
+uh breaches that is not in your hands, that is in the hands of the platforms
+22:34
+that you use. So go and create the accounts on the platforms only that you
+22:39
+trust. Okay?
+22:42
+According to GDPR which is a standard or law which is not applicable to Indians
+22:50
+actually when there is a data breach customers
+22:55
+should be informed about the data breach but but most of the companies do not
+23:01
+inform customers about the data breach. Why?
+23:07
+For example, there is this uh SBI data breach. SBI may not inform the customers
+23:13
+about that. Why? Reputation, it is going to damage the
+23:17
+reputation, right? But that's not a good habit. Okay.
+23:22
+Anyways, I see some emails. Let me take those
+23:26
+email uh emails. I drop I'm going to drop this in the
+23:30
+chat. Uh the website name. You can check this on your own.
+23:47
+So most of the emails are you know not part of any data breach. This is the
+23:52
+first batch where I got zero data breaches for most of the emails.
+23:58
+I have seen attendees sharing the emails uh which were part of
+24:05
+tens and 20s uh platforms actually right so those many platforms uh especially
+24:12
+the attendees or students who are uh studying in other countries right
+24:19
+anyways so that's about the passwords passwords
+24:24
+will be stored in the hashed format beat this shadow ADO file or any database.
+24:30
+Okay. But there is no guarantee that every company stores the passwords in
+24:34
+hashed format. Every platform stores the passwords in hashed format. But most of
+24:40
+the platforms do. Right now let me take you on to
+24:50
+the contents of etc shadow. I'm going to use cat / etc / shadow. Right? So
+24:59
+obviously it says permission denied because etc shadow has
+25:06
+some kind of sensitive content. What is that sensitive content? Password hashes.
+25:11
+If it is accessible to everyone a normal user may misuse the contents of this.
+25:17
+That is the reason why this is only accessible when you have the root
+25:22
+permissions. When you yourself is a root or root user or when you have the
+25:28
+privileges to get from root user then you'll be able to see the contents of
+25:32
+this etc shadow. Who am I here? A regular regular user. As a regular
+25:39
+user I'm trying to see the contents of etc shadow. That is the reason why it
+25:44
+politely says get lost. Right? How do we give permissions to this command so that
+25:52
+we can see the contents of this etc shadow?
+25:55
+You prepare this command with pseudo. As I mentioned in the last week sessions,
+26:02
+whenever you see permission denied, the first thing that should come into your
+26:06
+mind is prepending the command with pseudo.
+26:13
+Sudo. Now this command will get executed with root user privileges or pseudo
+26:20
+privileges. It is asking for the current user's password. Current user is Kali
+26:25
+and his password is Kali. You can see the contents.
+27:23
+Uh I just rejoined the session. Please confirm. Are you able to hear me? If
+27:28
+yes, drop one in the chat. Seems like a network fluctuation where I switched my
+27:33
+network without my knowledge. Of course. Very
+27:40
+good. Thank you so much. So, as I was saying, we have username and star. Star
+27:46
+means the user is not having any valid password set. And then we have the
+27:50
+password policies information which we'll understand in the later part of
+27:55
+this module. I'll be scrolling down to the bottom where I have user Kali. And
+28:00
+look at the password of Kali. This is in hashed format not in plain
+28:06
+text format. You all know the plain text of this hash right? What is the plain
+28:10
+text of this hash? What is the password of Kali? Kali itself. You all know that.
+28:16
+But if you are someone who doesn't know the Kali's password, if you want to see
+28:21
+the plain text of Kali's password, you have to crack this hash for sure. How do
+28:27
+you crack this hash? How do you crack this hash? with the
+28:33
+help of something called crack uh I mean crackstation.net net or hashcat or John
+28:39
+John the reaper hash cat I mean hash cracking tools or techniques we use
+28:43
+right anyways we'll talk about that later but for now that's about this etc
+28:49
+shadow so in most of the cases whenever we gain access to a Linux machine we may
+28:55
+look into this etc shadow file to get the users password hashes but the
+29:00
+problem that we're going to encounter is permission denied that is when we'll try
+29:06
+to become root user on the machine first and then we try to look into this kind
+29:11
+of sensitive files. Okay. What is the process of becoming some other user on
+29:16
+the machine when we already have the user access?
+29:22
+Say you gained access to a machine as a normal user and now you would like to
+29:26
+switch your user to some other user. What is that process called as
+29:31
+privilege escalation? It is right which we have talked about on the day one of
+29:36
+this particular course. Have we talked about this privilege escalation before?
+29:42
+No. Okay. Listen to this.
+29:46
+99% of the times if I raise a question which sounds like this. Have we talked
+29:53
+about this in the past? We already talked about it.
+29:59
+Okay. You can blindly just go for that. Right? We already talked about that when
+30:05
+we have uh talked about something called ethical hacking framework. Right? You
+30:11
+all remember ethical hacking framework that we have talked about which will
+30:15
+have the steps to perform ethical hacking, right? Yeah. It all starts with
+30:20
+information gathering and so on. Anyways, we'll talk about that later.
+30:25
+But yeah, so that's about etc shadow, right? Next that we have to talk about
+30:31
+is etc group on Linux machine just like the users will be able to see bunch of
+30:41
+groups. If you want to see all the available groups on the machine, you can
+30:46
+take advantage of etc group. Take down all the groups information on the Linux
+30:52
+machine can be found inside /c/ group file.
+30:58
+How do we see the contents of this etc group?
+31:03
+How do we see the contents of this etc group? same
+31:08
+cat/etc / group right you see
+31:16
+all the groups information so there is a group called root group's password is
+31:24
+being stored in a file called etc g shadow
+31:30
+just like how users passwords will be stored inside etc shadow adow groups
+31:36
+passwords will be stored inside something called etc G- shadow right X
+31:42
+indicates the users sorry that the group's password is being stored inside
+31:46
+/C/G shadow right next the group ID what is
+31:51
+the group ID zero why zero because it is root group right if there are any users
+31:59
+on the group we'll be able to see those uh users information here for example
+32:03
+look at There's a group called dial out. Group's
+32:09
+password hash is being stored inside etc. G shadow. Group's ID is
+32:17
+20. Right. And there is a user as part of this group called Kali. Right.
+32:25
+Next if I scroll down we have other groups like you know Kali
+32:33
+group and so on wireshark group and as part of this wireshark group there is a
+32:38
+usernamed as kali again as you all know kali is part of a lot of groups
+32:45
+okay that's about group next etc g shadow by now you already know what is
+32:51
+this etc gshadow I guess what is etc g shadow
+32:57
+stores groups password hashes. Just like how etc shadow stores users password
+33:04
+hashes, etc. G- shadow stores groups password hashes. Okay, let me show you
+33:12
+the contents of etc shadow. Will I be able to see the contents of etc shadow
+33:19
+directly? Obviously no. Why? It has some kind of
+33:24
+sensitive contents. So of course we need sudo. Let's prepare this with pseudo.
+33:32
+You see we have
+33:37
+no passwords for most of the groups. You see root again star that means no valid
+33:44
+password for the group. Right? So like that we have bunch of groups and none of
+33:49
+these groups are having the password hashes. Anyways, we'll uh just talk
+33:54
+about the passwords for the groups. Then we'll see a password hash for all the
+33:59
+groups, right? Sometimes you see uh exclamatory
+34:05
+and sometimes you see uh this particular star both indicates the same thing which
+34:11
+is nothing but the group is not having the valid password hash. depending on
+34:17
+what kind of group you're looking at. You may see uh star and you may see
+34:22
+exclamatory sometimes. Okay,
+34:27
+that's about these four different files that we are going to revolve around or
+34:33
+that we are going to deal with throughout this particular module and
+34:37
+also throughout this particular course. Right? If there is any one file that
+34:43
+will be uh revolving around throughout this particular course that will be etc
+34:50
+pass WD which we already started discussing in the first week itself
+34:55
+right up until this part do we have any questions
+35:01
+any doubts attendees online attendees offline
+35:06
+okay if there are no questions and doubts then let's take a look into user
+35:11
+management where we'll be understanding how to create users, how to delete
+35:17
+users, right? How to uh set passwords to
+35:22
+existing users, all those things. One of N says what is the third field in G
+35:29
+shadow where
+35:40
+uh this one
+35:51
+I think you're talking about Which field?
+36:05
+See, first one is where we'll be able to see
+36:10
+the group name, right? And the second one is where we'll
+36:16
+be able to see the uh what do we call password hash, right?
+36:22
+And uh this is where we'll be able to see uh what do we call
+36:29
+the group password policy information. But most of the groups will not have any
+36:34
+password policy information. Right? And at last you'll be able to see the uh
+36:40
+users who are part of the group. Right? Password policy means uh when the
+36:48
+password will get expired, when it is last changed, all those things. We'll
+36:53
+talk about uh disabling user accounts and enabling user accounts. Then I'll
+36:59
+explain what exactly this uh password policy is. Okay. Is that what you're
+37:05
+talking about? Is that the field that you are talking about?
+37:10
+Okay. Now as I was saying let's talk about
+37:15
+user management. Creating users or doing this user
+37:19
+management on Linux is very very simple my dear friends. If I want to add a new
+37:26
+user with the name Chini. You know what is the command that I can use?
+37:34
+Add user Chini. It goes and adds a user named as Chini. As simple as that. Okay.
+37:42
+But as a normal user, you can't create a user account. You see it says only root
+37:50
+may add a user or group to the system. So what we have to do prepend this with
+37:59
+sudo sudo add user chini. It is trying to add a usernamed
+38:06
+as Chini right and it is asking us to set a
+38:11
+password for this user chini. Let me set a password
+38:16
+a very strong one which you can't even guess.
+38:21
+Now it is giving us bunch of lines which says password updated successfully.
+38:29
+Changing the user information for chin name. enter the new value or press enter
+38:34
+for the default. It is now asking for full name. So I'll say
+38:41
+chini something like that room number
+38:49
+to work phone
+38:57
+something like that. Home phone 98480238.
+39:04
+You all know this number. Showman's number. You don't know. Okay.
+39:11
+Fine. Fine. Now it is asking us a question. Is the information correct?
+39:16
+I'll just go with Y. Yes, that information is correct. Now it just
+39:20
+created a user named as Chini with all the details that I have given. Okay. How
+39:26
+do we verify that user or how do we confirm that the user account is
+39:30
+created? Simple. I can just take a look into which file
+39:37
+etc pass WD right which holds information
+39:42
+about users. You see it created a usernamed as Chini.
+39:47
+Chin's password hash is being stored inside
+39:53
+it shadow. Chin's user ID is,00and 1. Group ID is,01.
+40:00
+Can you guess Chin's primary group? What is the primary group of chini?
+40:10
+Okay, attendees online, if you understood the explanation that I
+40:16
+have given you earlier, can please let me know the primary group of chini that
+40:20
+I created just now. No, that is group ID.
+40:55
+Chini jetangi chini jetangi is the full name of that user called chini
+41:02
+right so primary group of chini is chindi itself yes or no username is
+41:08
+chini so group name will be chini right chini is the full name of uh user chini
+41:14
+so don't take that for granted full name of the user room number, work phone and
+41:20
+also home phone. And what is the home location of Chini?
+41:28
+/home/chini. And chini has a shell called bash shell
+41:35
+bin bash. Right? Whenever you create a user account using this add user, that
+41:41
+user gets a password, a home location, and also a shell called bash shell.
+41:48
+Right? We also I mean we we can also get into this
+41:54
+/home location and see the home of Chini. Can I get into Chin's home?
+42:04
+Yes. How do we get into Chini's home? CD
+42:09
+Chini. Boom. It says permission denies. Why am
+42:14
+I not able to get into Chin's home? Okay.
+42:21
+Okay. Anyone else? Okay. Who am I?
+42:28
+Kelly. Kali cannot get into Chin's home.
+42:35
+Only Kali can get into Khal's home. Other than that, he cannot get into
+42:40
+other users home. On Linux only the user or the root right can get into a
+42:50
+specific user's home location. Let's take this chini. Either chini can get
+42:54
+into chin's home or else root can get into chini's home other than chini and
+42:59
+root. No one can get into chini's home because of the permissions that are set
+43:06
+for this chini's home location. Right? How do I become chini? I'm Kali now. Yes
+43:13
+or no? How do I become chini? Sue. I can use su. Nothing but sue. Sue means
+43:21
+switch user. Switch user is the username you mention. If I say sue
+43:30
+chini, it is going to switch the user to Chini. It is now asking Chin's password.
+43:39
+I'll provide Chin's password. Chini's password is something that I'm
+43:44
+not going to tell you. There we go. If I say who am I? It says Chini.
+43:52
+If I use pwd, where am I? Chini's home location. As Chini, I'll go
+44:00
+back to /home location. You see? And I'm going to use ls. Can I get into khali's
+44:06
+home as chini? Can I? Are you sure?
+44:12
+CD Kali boom permission denied why
+44:18
+I'm Chini that means I can only get into Chini's home I can't get into Khal's
+44:24
+home right because of the permissions I'll exit out of the Chini account
+44:30
+exit you see back to home home sweet home
+44:36
+right Kali and back to Kal's home location, right? What is the reason
+44:43
+behind me using this CD? What is the use of CD?
+44:47
+If I just mention CD, what happens? No matter where you are, if you type CD,
+44:55
+it brings you onto the current users's home location, which we have talked
+45:00
+about already. Yes or no? Right? So, that's about recreating a user account.
+45:06
+Right? Again when I use sue and the username it was
+45:13
+helping us in switching our user account to a specific user right
+45:18
+we can use something called pseudo sue sudosu will help us in becoming root
+45:26
+user who am I
+45:30
+root right if you use sue and the username
+45:36
+you'll be able to switch your user account to that specific user. But if
+45:40
+you use sudosu, you'll be able to become root root user on the machine. Right?
+45:47
+I'm going to exit out of this back to home.
+45:55
+Right? Very good. That is one way to create user accounts.
+46:01
+There is one more way to create user accounts. What is the command that we
+46:06
+used to create user accounts? Add user username. Right? There is an
+46:14
+alternate to this that is user ad.
+46:20
+Okay. User add will also help us in adding the
+46:24
+user. For example, I would like to add a user named as
+46:32
+let's say Raj. It now goes and adds a user named
+46:38
+as Raj. Done. It directly created a user named as Raj.
+46:45
+But you know what is a downside of we using this user ad? It only creates the
+46:50
+user account. It will not set password. It will not create home location. It
+46:57
+just creates user account. That's it. For example, if I take you on to etc
+47:03
+passdore, we'll be able to see the usernamed as
+47:09
+Raj. You can see that he's there, right? And he's having a very basic shell
+47:16
+called SH. you'll not be you'll you'll not be able
+47:20
+to see any interactive uh prompt like this if it is a basic
+47:25
+shell like sh here home location of Raj is being shown as home Raj but in
+47:33
+reality he's not having any home it is just guessing if there is a home
+47:39
+location for Raj it would be /home slash Raj but if I really get into this /home
+47:48
+home. There is no home for Raj. Okay. Now, can I become Raj?
+47:57
+Sue Raj. I can't. You know why?
+48:06
+If I want to become Raj, I need Raj's password. and Raj is not having any
+48:16
+password configured. So what we have to do first
+48:21
+set a password for Raj. If you want to set a password for existing user, you
+48:28
+say pass WD and the username,
+48:33
+right? What is the username? Raj.
+48:38
+I can't change the password of Raj by being Kali. So I'm going to use sudo.
+48:45
+Let me add the password or set the password for user named as Raj. So I'm
+48:52
+going to set a password like you know. Oops.
+48:59
+Like this. This. You see it now says password updated successfully.
+49:08
+Very good. Now how do I how do I become Raj? So Raj
+49:15
+you see I'm Raj. How do we confirm who am I? You see when it comes to Raj
+49:24
+it is not giving us any interactive prompt like this. Why? Because of the
+49:30
+shell that Raj has. And in this kind of situations, you'll
+49:36
+be able to find out your username, your host name, current location only when
+49:42
+you're familiar with commands like who am I, pwd, host name and so on. Like I
+49:48
+mentioned on the day one of this Linux uh shell section,
+49:54
+not every machine will have an interactive shell like this.
+50:00
+We'll be able to see something like this. And there if you want to find out
+50:04
+who you are, where you are, you should be familiar with Linux basics.
+50:10
+We'll be hacking a lot of Linux machines in the upcoming modules.
+50:16
+Almost 99% of the times we'll be getting access to this kind of shells only.
+50:22
+There if you want to play around, you need these commands for sure. Where am
+50:27
+I? I would like to find out what is the command.
+50:31
+P W D where am I slashome ls we have the home of chini and kali
+50:42
+but we don't have the home for raj why is not having a home he did not get the
+50:50
+home while the us while the user was uh getting created right so I'm going to
+50:55
+exit out of this back to tell this is how you can create a user
+51:03
+account without a home location and also password and this is how you can set a
+51:09
+password for existing user right so yeah that is basic about user management one
+51:20
+of our friends says what if I want the user to get home
+51:25
+location okay if you're talking What
+51:33
+this command where we created the user which is not
+51:38
+adding the home location for user right? If you want this command to create a
+51:44
+user along with the home location. You can achieve that but you have to find
+51:51
+out an option in the help page. Can you look into the help page of user ad and
+51:56
+let me know what option is going to help us in creating the user account along
+52:00
+with the home location user addy-
+52:05
+help and tell me what is the switch or option that will help us in creating the
+52:11
+user account along with the home location
+52:17
+u okay others home location.
+53:09
+D. Okay, let me take you on to the help
+53:16
+page of user ad hyphen
+53:26
+m it is to create the users home location.
+53:32
+Most of you said D. This is to specify a specific
+53:39
+location as home location if I'm not wrong. Right? And this is to get the
+53:44
+home location automatically for the user account. Right? So I'm going to use that
+53:51
+now. Sudo user add- m let's say nave. It goes and creates a user account
+54:04
+along with the home location. One second.
+54:13
+Right. So if I use user add- m and the username,
+54:20
+it just creates a username as Naven along with the home location. Let me
+54:25
+show you what I'm talking about. If I take you on to etc passd
+54:32
+username as Naven, right? and his home location is home naven. pwd you can see
+54:41
+/home ls you can see a home location for user named as naven right but still
+54:51
+naven is not having any password set because this does not create any
+54:58
+password but you can go and figure out an option in the help page which will
+55:03
+let you create the user account along with home location and also password if
+55:09
+you Right. I'm not going to do that. I'll
+55:12
+leave that for you to experiment. Okay. So, I think this is what you are talking
+55:16
+about, sir. Right. Next, let's take a look into deleting user accounts.
+55:25
+I'm going to take a look into the top
+55:31
+or let's say last 10 lines of this etc pass WD. How do we see the last 10 lines
+55:38
+of etc passd you see the last 10 lines
+55:47
+a user from these three accounts I'll go with the majority
+55:57
+I'll go with the majority so please uh pick a user account attendees line.
+56:16
+Who goes with uh Chini? Attendees offline.
+56:20
+Who goes with Raj? Who goes with Naven?
+56:27
+Okay, I see more oats for uh
+56:33
+Chini, right? We'll go and create a user I mean
+56:37
+we we'll go and delete a user account named as Chini.
+56:42
+So to delete a user account it is tell user
+56:50
+right nothing but delete user and then you specify the username. So sudo dell
+56:58
+user and the username in this case the username is
+57:02
+chini it goes and deletes a username as chini
+57:10
+that's it done if I take you on to etc passd now
+57:17
+do we have a user named as shini anymore nope he's gone
+57:24
+but if I look into /home chin's home is still there. You know why this
+57:33
+will not delete the user along with the home location. It only deletes the user
+57:39
+account. That's it. Can you find out an option in the help page of Dell user
+57:46
+which will let us delete the user account along with the home location?
+57:53
+Very good. It is sudo del user - remove home space username for example
+58:03
+I have a very good username as naven with home location right let's go and
+58:10
+remove this particular user along with the home location with the very same
+58:15
+utility that we have used which is user sudo dell user
+58:22
+and And I'm going to use hyphen
+58:28
+remove hyphen home
+58:33
+and the username which is naven. It goes and deletes the user along with the home
+58:41
+location. Do we have home location of naven? Now
+58:46
+we don't. If I take you on to etc pass WD, do we have
+58:55
+a user named as Naven? No, that is how you delete the user account along with
+59:02
+the home location. Right? Is it necessary to delete the
+59:06
+location? It's not like that. It's up to you. You can keep it. But it is not but
+59:11
+it is not uh going to help us, right? when the user is not there.
+59:18
+Okay, that is the reason why we always uh try
+59:22
+to delete the user account along with the home location. Let's say the user
+59:26
+account is deleted but the home location is still there. That is not going to
+59:30
+help us because I can't get into that home location as normal user, right?
+59:35
+Only that user can get into that home location. In this case, I'm able to act
+59:40
+as root using sudo. In the companies they will never give you access to root
+59:45
+user or pseudo. Why do they give normal employees
+59:51
+the privileges like root privileges? They'll not why
+59:57
+if the root privileges are given to the normal employees they may misuse. Yes or
+1:00:02
+no? So that is the reason why they never ever give the root privileges to the
+1:00:09
+normal users in the companies or employees in the companies. If it is
+1:00:13
+Linux machine, if it is Windows machine, they will never give you access to
+1:00:19
+administrators account. Why? Same reason. If they give you
+1:00:24
+administrators uh access, right? You may do everything and anything and knowingly
+1:00:31
+or unknowingly if you do something wrong for example you downloaded some kind of
+1:00:35
+mod APK or some kind of uh PDF file from the internet by assuming that as good
+1:00:42
+one let's say it turned out to be bad and if you're running that as
+1:00:47
+administrator hacker is going to get admin access if he's having access to
+1:00:51
+the machine as administrator he can do anything and everything on the machine
+1:00:56
+he and you know switch the user accounts. He can dump the password
+1:01:00
+hashes. He can easily uh jump from this device to other device. He can jump from
+1:01:06
+network to network also. Right? That is the reason why you never
+1:01:12
+give uh the you know admin uh privileges to
+1:01:16
+the normal employee. Will you give the real gun to a kid?
+1:01:22
+Why? unknowingly he may shoot you and you
+1:01:29
+boom right same to a normal employee in the company we'll never give
+1:01:34
+administrator privileges because they may misuse that unknowingly or knowingly
+1:01:40
+you get it so anyways again just like how we deleted
+1:01:49
+user account using Dell user there is one more command that will help us in
+1:01:53
+deleting the user account you know what that
+1:01:59
+User Dell. There is something named as user Dell using which we can delete the
+1:02:04
+user account. User Dell and the username. For example, I would like to
+1:02:11
+delete a user named as Raj. So user Dell Raj. But this also only deletes
+1:02:22
+user account. It won't delete the home location of user account. If I take you
+1:02:26
+on to the etc pass WD, right? You see there is no user named as Raj. Raj is
+1:02:33
+now deleted. Got it.
+1:02:40
+And if you want to delete home location along with the user deletion with the
+1:02:44
+help of this user Dell, you can use R username. This deletes the user account
+1:02:51
+along with the home location. Right? So that's about user management.
+1:02:59
+My dear friends, if it is clear up until this part, drop see in the chat as
+1:03:04
+confirmation so that I can share the commands in the chat where you can go
+1:03:08
+and practice the same on your side. If anyone is having any questions, let me
+1:03:14
+know. I'll be more than happy to take those questions.
+1:03:50
+Okay. Others I'm adding the commands and track these
+1:05:58
+once I add I dropped all the commands in the chat.
+1:12:12
+So go ahead and practice using the commands.
+1:12:18
+And if I missed anything in that so please uh do let me know.
+1:12:22
+I think I added everything but by any chance if I missed anything let me know.
+1:13:04
+Once done, please drop done or one in the chat as confirmation. Attendees
+1:13:08
+online. I have given you enough practice time. Timer is running on the screen.
+1:13:13
+Once done, please confirm that in the chat. So, we can move on to group
+1:13:16
+management. is it done or still going on? Any errors
+1:23:34
+while drawing See Gautam sir by default uh this
+1:25:25
+user ad will not create the home location the password but it has
+1:25:29
+switches. Okay. Uh we have used switches earlier. No using those switches we can
+1:25:34
+make it work as add user. It's not like one is temporary and the other one is
+1:25:40
+permanent. Both of them can be used as permanent utilities. But uh you can
+1:25:45
+consider it you can consider I mean you can consider this first one which is add
+1:25:50
+user as the primary and this is a secondary
+1:25:54
+or kind of alternate right and both of them will be used to
+1:26:01
+create the user accounts. others. Is it done? Are you all done
+1:26:17
+with the practice? Right. Time up.
+1:27:56
+Yes. User add doesn't have an entry in ATC pass WD because it won't create the
+1:28:00
+password by default. So we use pass WD and the username to
+1:28:05
+set the password for an existing user that we have created using uh user ad.
+1:28:11
+You're right. Okay. If you're still doing the
+1:28:15
+practice, you can do it. Meanwhile, we'll go for a short break and then
+1:28:18
+we'll start group management. Meanwhile, if it is done, can take
+1:28:24
+break. If not, can practice. Please be here by 3:45.
+1:43:59
+right? Are you all back? If yes, drop one in the chat is confirmation, please.
+1:44:03
+So, we can continue. Others are you all here? Are you all
+1:44:17
+back? If you drop one Right. So, so far we have talked about
+1:44:55
+user management. Now, let's continue and talk about the group management where
+1:45:02
+we'll be understanding how to create groups, how to add users to groups,
+1:45:08
+right? And so on. As mentioned earlier to see all of to see all available
+1:45:15
+groups on this particular machine which is a Linux machine we can look into a
+1:45:20
+file called ATC group. ATC group is where we can find all the available
+1:45:27
+groups on the machine. You see the machine has bunch of groups.
+1:45:34
+Out of all these groups let's go and create a new group. Right? Let's not
+1:45:40
+touch any of these default groups. We'll create a new group. How do we do that?
+1:45:46
+We take advantage of a command called add group and the group name.
+1:45:54
+Add group and the group name will add the new group with the name that you add
+1:45:58
+here. So, let me just go with a name like you know hes. It
+1:46:06
+goes and adds a group named as HS. You see the group is now added. If I
+1:46:18
+look into this particular file which is etc group,
+1:46:23
+right? Look at the last line. There is a group called HS.
+1:46:30
+Right? Very good. And there are no users part of this particular group.
+1:46:37
+Right? And look at the group ID. Group ID is,000
+1:46:42
+1. Very good. There is one more way to add the group.
+1:46:49
+One way is add group. Other way is group add. We can take advantage of sudo group
+1:46:58
+add and the group name to add the group. Right. Next, to delete a group,
+1:47:07
+we can take advantage of group Dell
+1:47:14
+and the group name. Group Dell and the group name.
+1:47:22
+For example, what is the group that we have created just now? HS. I'll go and
+1:47:27
+delete that group now. group del HS. If I look into the uh file which is etc
+1:47:34
+group, there is no uh group named as HS. Now it is no longer there. It is
+1:47:40
+deleted. Right? Not only this,
+1:47:45
+we can set passwords to groups, right? Sometimes
+1:47:50
+we may need passwords assigned for the groups especially when we don't want
+1:47:55
+random people to take advantage of our groups. So that is when we have to set
+1:48:02
+passwords to the groups. Let me show you how to set passwords to existing groups.
+1:48:07
+I'll create one more group now. add group
+1:48:15
+with the name let's say CS
+1:48:22
+it goes and creates a group named as CS very good
+1:48:29
+now just to confirm I'll be looking into etc group you can see CS is the group
+1:48:36
+that is added the group ID is 101 X indicates that the group's password hash
+1:48:42
+is being stored inside etc
+1:48:46
+G-Shadow pseudo
+1:48:50
+cat etc G shadow so do we have any password hash no let's go and set a
+1:48:57
+password for this for this particular group named as CS to set passwords to
+1:49:03
+existing groups it is pseudo gp wd to set passwords to existing
+1:49:12
+users, it is only pass WD. If you want to set a password for existing groups,
+1:49:18
+it is GPAW WD followed by group name. Right? So the group name in
+1:49:25
+this case is CS.
+1:49:29
+Now it is asking us to set the password. Let me set a password.
+1:49:37
+Done. Right. So done with setting the password for this group. I'll now look
+1:49:42
+into this etc G- shadow. You can see the group
+1:49:48
+right the password hash is now added for the group but the password is now set
+1:49:54
+for the group. What if I want to remove this password?
+1:50:01
+Simple. I can take advantage of sudo gp wd-
+1:50:09
+r and the group name r and group name. r means remove. It
+1:50:17
+goes and removes the password that is set for the group.
+1:50:21
+Simple. If I now look into the etc shadow, it is no longer having the
+1:50:28
+password or password hash. That is how we create groups, delete
+1:50:35
+groups, set passwords to existing groups and remove an existing password for
+1:50:40
+existing group. Simple. This is to add group.
+1:50:48
+This is to delete the group. Not that here.
+1:50:56
+And to set a password and to remove the password this one
+1:51:05
+that's it simple right most of the commands under user
+1:51:10
+management or group management are pretty explanatory I mean the moment you
+1:51:15
+look at the command it will let you know what it does okay add group what it does
+1:51:23
+adds the group right group tell what it does deletes the group, right? And if
+1:51:29
+you know what pass WD does, you can easily guess what GPAW WD does, right?
+1:51:37
+It just adds a password to the existing group, right? What exactly this does?
+1:51:44
+Removes the password. Okay, that is how
+1:51:49
+it works. Now, so far we have seen the
+1:51:54
+fundamentals of the basics of group management.
+1:51:58
+The actual fun begins when we add users onto groups, right? Let's say there is a
+1:52:04
+WhatsApp group but there are no users. Does that make any sense? No. Same here.
+1:52:09
+If there is a group, there should be some kind of users in that. For that, we
+1:52:14
+have to add the users. Let's go and do that.
+1:52:18
+Do we have any existing groups now that we have created? Yeah, there is a group
+1:52:23
+named as CS. But I'll add one more group.
+1:52:29
+Add group CSP.
+1:52:34
+If I use ATC group there is a group named as CSP and the group ID or the G
+1:52:40
+ID is,2 and do we have any users part of this
+1:52:45
+particular group? No users part of this group. Now let's add any users. Right.
+1:52:51
+To add any users first let me see how many users are there and what users are
+1:52:55
+there on my machine. Okay. There are no users that we
+1:53:04
+created. I'll create couple of users then or or any one user first.
+1:53:10
+Add user. Chini. We played along. I mean we we
+1:53:16
+played a lot of times with Chinney's account. So
+1:53:23
+Bernie okay how about
+1:53:29
+Raj. So I'll just create a user account named
+1:53:33
+as Raj. It's not like you have to add these
+1:53:46
+details for sure. You can skip these by pressing enter like this.
+1:53:51
+Yes, correct. If I look into etc passd username as Raj
+1:53:59
+and his user ID is thousand,0003 and group ID is,0003.
+1:54:04
+His full name what is his full name? Uh Rajkumar room number and the contact
+1:54:09
+number and also his home location and his shell. If I want to check whether
+1:54:15
+he's having a usable password or not, I can use
+1:54:21
+shadow. You see Raj is having a usable password
+1:54:26
+and that is you can see password hash, right? Very good. Let's keep this aside.
+1:54:33
+I would like to find out what groups this Raj is part of. How do we figure
+1:54:38
+out? How do we find out what groups he's part
+1:54:43
+of? We can use ID
+1:54:49
+the username. What it does? It gives the users ID, group ID, and the groups he's
+1:54:56
+part of. This is the very first thing that we've talked about today. Yes or
+1:54:59
+no? So, ID and I'm going to say Raj. You see Raj's user ID is,003.
+1:55:08
+He's part of a group called Raj. And the group ID is also 1,03. And he's also
+1:55:15
+part of a group called users. Right? So what is the primary group of Raj?
+1:55:21
+Raj. Let's add Raj to one more group. Well, before we
+1:55:27
+do that, you know what? There is one more way to
+1:55:31
+see the users groups. It is groups the username. It just shows what groups this
+1:55:40
+particular user is part of. Just the group's information. If I say groups
+1:55:45
+Raj, you see Raj is a user who is part of two groups. What are they? Raj users.
+1:55:53
+Very good. Now let's add this Raj to a group called
+1:56:00
+CSP. How do we do that? Simple. We take
+1:56:06
+advantage of user mod which will help us in modifying the user settings or user
+1:56:12
+details. A to add right G is to mention the
+1:56:21
+group. So first we mention group name then space
+1:56:28
+username. What is a group name? CSP username
+1:56:36
+Raj. It goes and adds a username as Raj onto group CSP. Is it done? Seems like
+1:56:46
+it is done. If I use groups Raj, you see is part of three groups
+1:56:55
+now. Raj users CSP. Of course, if I look into ETC group where we'll have groups
+1:57:04
+information. Look at this group. CSP has a user crawl sorry a user named
+1:57:12
+as Raj. Okay. Very good. Now tell me here we have two groups. know what are
+1:57:22
+these groups called as paraj secondary groups and this is the primary
+1:57:27
+group of raj okay so like this you can add any user
+1:57:33
+to any group not only this
+1:57:38
+you can force a specific users group right
+1:57:44
+to some other group as primary group for example let me show you what I'm talking
+1:57:50
+about I'll Create one more user ATC group.
+1:57:57
+Okay, we have this. And ATC pass WD. Okay, we have this.
+1:58:04
+Add user. Let's create a usernamed as Hulk.
+1:58:21
+There is a usernamed as Hulk. Can see the details of Hulk. And if I use
+1:58:30
+groups, Hulk will get to know what are his groups. He's part of two
+1:58:38
+different groups. What are they? Hulk and users. Obviously, Hulk's
+1:58:44
+primary group is Hulk and he's part of a group called users, which is a secondary
+1:58:50
+group. What I want to do is I want to add this Hulk onto
+1:59:00
+a group called CSP. I would like to add Hulk onto a
+1:59:07
+group called CSP. But the thing is I want to make the CSP as Hulk's primary
+1:59:17
+group. Right? Usually what happens when we add
+1:59:21
+Hulk onto this group? It becomes secondary group of Hulk. I
+1:59:25
+don't want that. I would like to make this as Hulk's primary group. How do we
+1:59:30
+do that? Simple. Same sudo user mod small G this time, right? We go with
+1:59:41
+group name and then we say username. Group name in this case is CSP and the
+1:59:47
+user that I want to use is Hulk. Done. If I use groups Hulk, you see that what
+1:59:55
+is the primary group of Hulk? CSP, right? Because I changed the primary
+2:00:01
+group of Hulk from Hulk to CSP. And if I get into ATC group, you see
+2:00:15
+CSP has uh Raj and under CSP, Hulk is not getting listed as a group member.
+2:00:23
+Why? Because it is his primary group, right? That is the reason why I'm not
+2:00:29
+able to see like this. You can force a specific
+2:00:34
+group as a specific users primary group also with the help of small G. Not only
+2:00:40
+this, how do we remove a user from a group? Earlier to add the user to a
+2:00:49
+specific group, I used
+2:00:53
+this command, right? Can you guess the command to remove the user?
+2:00:59
+Can you guess the command remove the user?
+2:01:04
+Okay. Others if it is a to add then what it would be
+2:01:13
+to remove. Okay.
+2:01:21
+It is most of you right to remove right more or less it will be
+2:01:26
+same sudo user mod
+2:01:31
+r g we mention
+2:01:36
+group name then we mention username it goes and removes raj from
+2:01:45
+CSV if I say groups Raj do we have Raj part
+2:01:53
+of CSP? No, we don't. Right. And if I look into
+2:01:59
+ATC group, right? Do we have
+2:02:06
+Raj part of CSP here? No, he's no longer there. That's how you can remove slight
+2:02:12
+change in the syntax. You can remove the user. One of our friends says, can we
+2:02:17
+add multiple users? Yeah, we can. And uh also says can we
+2:02:24
+add single user to multiple groups? Yes, that is also possible, right? For
+2:02:29
+example, let's take it in two groups. Okay, we
+2:02:34
+have two groups, right? CS and CSP. Let's add Raj to CS and CSP. Simple
+2:02:43
+pseudo user mod J- sorry iPhone A- capital G
+2:02:51
+and you mention group one here, right? Com, group two, space
+2:02:59
+username, right? It goes and adds this particular user onto these two groups.
+2:03:06
+In our case, how the syntax is going to look like? Tell me
+2:03:12
+group one is CS group two is CSP and the user is
+2:03:20
+Raj, right? Uh-oh.
+2:03:26
+What went wrong? User mod. Um,
+2:03:35
+are we missing anything? Okay, let me try like this.
+2:03:51
+Yeah, we tried G. Um, group.
+2:04:02
+What went wrong? Okay, we'll uh I'll check this and we'll
+2:04:07
+get back to you. But this is how we add um Huh. One second. My bad.
+2:04:15
+Comma is missing. No. So, first group and second group. My bad. Thank you so
+2:04:19
+much for pointing it out. Now if I look into the ATC group file
+2:04:26
+you see two groups are having one single user
+2:04:30
+added that is Raj. So that is how you add uh two groups with one single user.
+2:04:39
+One of our friends says what is G? G is to specify the group right? A is to add.
+2:04:46
+Earlier we used R that means remove. Again we stick to G there because we
+2:04:51
+wanted to mention the group name. Okay. And if you don't know what a specific
+2:04:56
+option is sometimes I may not give the explanation to few commands especially
+2:05:01
+when there are a lot of switches. I highly recommend you to look into the
+2:05:06
+help page. Right? Mostly I'll be explaining the options that I'm using.
+2:05:12
+But in few cases if I'm not explaining you can just ask me or you can take
+2:05:16
+advantage of uh looking into the help page or man page where you can see uh
+2:05:22
+explanation for everything that we are using. Sometimes uh the options that I'm
+2:05:28
+using may not be uh there in the help page. In that case first look into the
+2:05:35
+man page also and then if you are not able to see there you can do some kind
+2:05:40
+of research sometimes the options that I'm using will not be there as part of
+2:05:45
+help page and also man page I may find it out by going through articles or some
+2:05:50
+kind of online platforms okay and that is about group management my dear
+2:05:55
+friends compared to user management group management is even more simple
+2:06:01
+it all revolves around a few commands and those commands are here. I'll just
+2:06:09
+add them in the notes directly so you can practice. Meanwhile, if you have any
+2:06:13
+questions, you can let me know, right? And if it is clear regarding group
+2:06:17
+management, please drop see in the chat is confirmation, please. So, we can
+2:06:22
+continue and move on to practice time. Very
+2:06:40
+good. One of our friends says how the groups
+2:06:54
+are going to help us when we add them. Actually very good question. Now you may
+2:06:59
+not be able to understand how the groups are going to help us when we add the
+2:07:04
+users to groups but when we talk about something called permissions like the
+2:07:09
+file permissions or folder permissions it all makes sense. Okay.
+2:07:15
+But now try to understand that uh this is how we add the users to groups.
+2:14:13
+So, I'm done with adding the commands. Uh, take a look into the notes and if I
+2:14:16
+missed anything, let me know, please. I'll start the timer on the screen and
+2:14:57
+then we'll move on. Is it done already? Almost done.
+2:15:03
+others. I'm giving you 6 minutes of time which I
+2:15:13
+feel like enough because seems like most of you are done with the practice
+2:15:19
+while I was giving you the commands. Once done, please confirm that in the
+2:15:23
+chat so we can move on. Right. Is it done? Are you all done with
+2:21:16
+the practice of group management commands?
+2:21:21
+All right. Let's move on to the next set of
+2:21:25
+concepts that we have. Let's talk about
+2:21:32
+disabling and enabling user accounts.
+2:21:39
+Okay. At times we may need to understand
+2:21:45
+how an account that is disabled look like and how an account that is working
+2:21:50
+looks like. Especially when we compromise the machine, right? Not only
+2:21:57
+that, let's say for some reason you are getting into Linux
+2:22:04
+administration. In that case, you may need to understand
+2:22:09
+how to enable accounts and how to disable accounts. When an employee
+2:22:13
+leaves the company, you have to disable the account. Right? To understand such
+2:22:20
+things, we are going to understand different types that will help us or
+2:22:24
+different techniques that will help us in disabling and enabling user accounts.
+2:22:28
+We'll see uh we'll see three techniques uh mainly.
+2:22:33
+First one is with the help of
+2:22:38
+password locks we are going to disable the user
+2:22:47
+accounts. Right? The help of password lock or
+2:22:54
+password locks. I'm going to show you how to disable a user account which is
+2:22:58
+going to be easiest method. Let me show you how this can be done. In
+2:23:05
+order to disable disabling a user account uh with the help of this
+2:23:12
+password locks first we have to understand the status
+2:23:18
+of the account. Let me see what accounts I have on the machine
+2:23:26
+Raj and Hulk. Right. Let's deal with Hulk.
+2:23:31
+I want to see the status of this account called Hulk. What is the meaning of
+2:23:35
+status? I want to see whether it is active or not. I want to see whether I
+2:23:41
+can become Hulk or not. Right? For that I can take advantage of sudo
+2:23:48
+pass wd-en status
+2:23:53
+and the username p sudo pass wd-en status username
+2:24:00
+right so username that I'm going to mention is
+2:24:05
+hulk this goes and shows the status of the account ignore all these things
+2:24:12
+nothing but password policy only We'll talk about that. You see what first what
+2:24:16
+we have is username. Then I see capital P. Capital P means account is active and
+2:24:24
+it has a usable password. That means it is active. If it is logged in place of
+2:24:30
+P, we'll be able to see L. Okay. So as it is active, let me try to become Hulk.
+2:24:37
+So Hulk, I'm able to become Hulk. Now our goal is
+2:24:43
+to log this. How do we log this? Simple. We can take advantage of same user mod.
+2:24:52
+User mod- L to lock log the user account. What is the user
+2:24:59
+account? Hulk. It goes and logs the user account.
+2:25:05
+If I see the status of this user account Hulk, look at this. It is logged.
+2:25:12
+So if it is locked, can I log in? Can I become Hulk? Let's see.
+2:25:20
+It says authentication failure. But we all know what is stopping us be and you
+2:25:26
+know from becoming this particular user called Hulk. What is stopping us? The
+2:25:30
+log that we applied. Basically this account is disabled or logged. Now no
+2:25:36
+one can get into this. How can they get into it? by unlocking. If it is L to
+2:25:42
+lock the account, how do we unlock it? Okay, almost right.
+2:25:51
+If it is L to lock, what is the command to unlock?
+2:26:00
+It is U to unlock, right? So
+2:26:09
+sudo user mod capital U and the username this goes and unlocks the user account.
+2:26:18
+If I look into the status of this account again it is back to capital P.
+2:26:23
+Capital mean capital P means it is active and it has a usable password.
+2:26:29
+Right? If I try to become Hulk now su Hulk I'll be able to become Hulk. You
+2:26:35
+see Hulk
+2:26:40
+you see that that is how we can disable or enable user accounts with the help of
+2:26:48
+password logs. Second that we have is
+2:26:54
+by changing the default shell. By changing users default shell to some
+2:27:04
+other shell also we can disable or enable user accounts.
+2:27:12
+You can change the users shell to slash bin false
+2:27:21
+or else slash sbin
+2:27:27
+no login. Right? When you change the users shell
+2:27:33
+to either bin false or this has been no login, users will not be able to login.
+2:27:40
+For example, let me show you cat etc pass wd. You see Hulk Hulk's
+2:27:49
+shell is bin bash. Can I become Hulk now?
+2:27:57
+Yes, because it is active, right? And it has a usable shell. I'm going to change
+2:28:04
+Hulk's shell to this one.
+2:28:08
+bin false. You know what I can do? I can take advantage of sudo same user
+2:28:18
+mod to set or change shell. It is s then you mention the shell. For example, I'll
+2:28:25
+go with what is it? Bin false. Bin false. And
+2:28:33
+then you go with username. What is the username?
+2:28:38
+Hulk. Now the user's shell will be set to bin false. And that user will be
+2:28:46
+Hulk. If I look into the ATC pass WD, look at Hulk's shell. It is bin false.
+2:28:54
+Can I become Hulk now? Sue Hulk, right? Am I able to become Hulk?
+2:29:02
+I'm still Kali. You see that? Why? because of the shell that is set.
+2:29:09
+Not only this, you can set it to like I said
+2:29:18
+has been no login has been no login
+2:29:26
+like this. And now if I look into this etc pass WD you see has been no login.
+2:29:35
+The shell is set to has been uh no login. And if I try to become Hulk
+2:29:42
+you see that it says it clearly says this account is currently not available
+2:29:47
+because it is disabled because of the shell that I
+2:29:52
+set. Is this account enabled or disabled?
+2:29:58
+MySQL account disabled. How you saying that? False.
+2:30:05
+Right. Can I log into this? No login. Look at this. No login. Like
+2:30:13
+that. Most of the accounts you can't log, right? Because they are service
+2:30:18
+accounts basically. That is the reason why they have this no login as shell.
+2:30:24
+This is yet another way. That is how we lock. How do we unlock in this case?
+2:30:32
+Set it back to bin bash. Right. How do we do that? Same user mod.
+2:30:40
+Change it to bin bash and the username.
+2:30:47
+You see Hulk bin bash. Now
+2:30:53
+Sue Hulk ami Hulk right very good.
+2:31:05
+That is how we can take advantage of changing the
+2:31:10
+shell. Next and one last technique that we have
+2:31:14
+to disable and enable user accounts which is
+2:31:20
+by changing account
+2:31:28
+expiry date. Right? We can change the account
+2:31:34
+expiry date and we can disable the user account. This is going to be
+2:31:39
+interesting. I'm going to pick Hulk's account again.
+2:31:47
+Sudo ch H- L and the
+2:31:55
+username. This will give me information about
+2:32:00
+the user account age. That means when that when this account is going to get
+2:32:06
+expired all those details you see that last password change
+2:32:15
+done on December 23rd 2026 password expire
+2:32:21
+you can see right password inactive never account expire never like that we
+2:32:27
+have minimum number of days between password change maximum maximum number
+2:32:31
+of days between password change number of days of warning before password
+2:32:35
+expires and so on. You remember earlier when we used this command uh what is the
+2:32:43
+command that we initially used this one we were able to see these
+2:32:50
+numbers these are nothing but these details not
+2:32:55
+only that NATC shadow also you were able to see some kind of numbers you remember
+2:33:01
+so I told you that we'll talk about them later and that later is now so those
+2:33:05
+details are nothing these only. Now in order to disable this user account, we
+2:33:12
+are going to change account expires to a specific date. Let's say I know that
+2:33:20
+employee leaves the company on December 31st,
+2:33:28
+right? So, I'm going to log this account or I'm going to disable this account on
+2:33:36
+Jan 1st of 2027. How can we do that? Simple. Again, we
+2:33:43
+can take advantage of the same ch age. Whatever helped us in
+2:33:49
+seeing the age of this particular user account, the same thing can be uh used.
+2:33:56
+Look at this. It goes like this. CH age then you say E right and we mention year
+2:34:07
+month and date and then the username right.
+2:34:14
+So year is 20207 0
+2:34:20
+1 0 1 and the user is Hulk. If I look into the age of the
+2:34:29
+account, when this account will be expiring
+2:34:34
+Jan 1st, 2027, it is not going to be expired
+2:34:40
+in Stanley. It expires when this day arrives. Yes or no? Can I now log into
+2:34:47
+Hulk? Yes, it is still active, right? Okay,
+2:34:55
+that is how I change the expiry date to some upcoming date or future date. If I
+2:35:02
+want the account to be disabled in the future, what if I want to disable this
+2:35:07
+on the spot? What do I do?
+2:35:12
+Hello. How do I disable it
+2:35:18
+on the spot instantly? Today's date
+2:35:30
+Can't we just set yesterday's date? If I said the account expires to
+2:35:37
+yesterday's date, that means it's already
+2:35:41
+expired, right? Let's do that. 2026
+2:35:49
+um 12 2020 sorry uh 22
+2:35:55
+and if I look into the age now look at it it expired on December 22nd 2026
+2:36:02
+yesterday esta date if I just say sue pulk and provide the
+2:36:09
+password it clearly says your account has expired
+2:36:14
+add please contact your system administrator.
+2:36:19
+Simple, right? Out of all the techniques that we have seen, this is the only
+2:36:24
+technique which clearly shows the user that the account is expad contact
+2:36:30
+administrator. How do I set it back to never? How do I
+2:36:38
+activate it, enable it? Simple. E and I can use hyphen
+2:36:47
+1. This is going to set it back to
+2:36:55
+never. Now if I try to become Hulk, is it working? Yes, I'm able to become
+2:37:03
+Hulk. Who am I? Hulk. This is how you can take advantage
+2:37:11
+of disabling and enabling user accounts with the help of this uh chase utility
+2:37:17
+where we change the account expiry date. Right? So these are the three uh these
+2:37:23
+are the three techniques that most of the Linux administrators use to disable
+2:37:28
+and enable user accounts. Out of these three techniques, they commonly depend
+2:37:33
+on this particular one which is reliable and shows what exactly went wrong. For
+2:37:38
+example, we know that one of the users account is compromised.
+2:37:43
+As an administrator, first thing that we have to do is disabling that user
+2:37:48
+account. Right? So when employee tries to login, what exactly it says
+2:37:54
+expired. What exactly employee does? contacts admin then we can tell him what
+2:38:00
+went wrong right so of course this is going to be one of the counter measures
+2:38:05
+in the password cracking or uh in any of the uh password cracking attacks like
+2:38:10
+brute force or dictionary based attacks that we're going to discuss what is the
+2:38:14
+first thing that we have to do when a user account is compromised we have to
+2:38:19
+disable it if the account is not disabled user may use that access to
+2:38:25
+become a privileged user And once he becomes privileged user, he may jump
+2:38:30
+from that machine to some other machine. From that machine to he may jump onto
+2:38:34
+some other network also. Okay. To prevent that, we have to disable the
+2:38:40
+user account. Think of it like this. If you don't want the spread to happen
+2:38:47
+uh by someone who is infected with COVID 19, what do you do?
+2:38:52
+you put that person in isolation, right? The same applies here. Whenever an
+2:38:59
+account or system is compromised, we put that in isolation,
+2:39:04
+right? Anyways, we'll get to know all of that when we move on to practicals.
+2:39:09
+Okay. So, any questions regarding this disabling and enabling user accounts?
+2:39:16
+Any doubts? All right.
+2:39:57
+your question is I guess can we see whether someone changed
+2:40:03
+account expires information recently or something like that. uh we have to look
+2:40:08
+into the help page again if there is any option then we can I never checked it
+2:40:13
+need to check ch uh h - help right so if there is any option to
+2:40:21
+see whether uh someone changed to the expir expires information or not then we
+2:40:27
+can seems like this is not having any info I mean this is not having any
+2:40:32
+option but man page you can try where you can
+2:40:39
+find a bunch of options. Yeah. Here
+2:40:56
+right so I'm going to drop all these techniques in the notes. Meanwhile, if
+2:41:01
+you have any questions, please do let me know. And if and if it is clear, drop C
+2:41:06
+in the chat confirmation, please. So I can share all the commands in the notes.
+2:41:12
+Okay. Any questions, any doubts we have? Attendees offline. and attend this
+2:41:18
+online. Thank you so much for your responses.
+2:42:05
+I'm sharing the commands. Please go ahead and practice.
+2:45:32
+I dropped all the commands in the chat. Uh please take advantage of those
+2:45:36
+commands and try right? Is it done?
+2:54:55
+You have a few more minutes. You can use that for practice. The next session will
+2:54:59
+continue this next administration part. Make sure you're done with the commands.
+2:55:04
+The concepts that we have discussed are clear and please practice them whenever
+2:55:10
+you get time. Okay
